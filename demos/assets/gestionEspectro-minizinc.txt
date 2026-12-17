@@ -1,0 +1,24 @@
+$ minizinc --solver gecode --time-limit 20000 optimizar.mzn data/entrada1.dzn
+costT=369 cost1=2 cost2=6 cost3=3
+operador 6: 0000000011
+operador 12: 0011000000
+operador 1: 0000000000
+operador 4: 1000000000
+----------
+==========
+$ minizinc --solver chuffed --time-limit 20000 optimizar.mzn data/entrada1.dzn
+costT=369 cost1=2 cost2=6 cost3=3
+operador 6: 0000000011
+operador 12: 0011000000
+operador 1: 0000000000
+operador 4: 1000000000
+----------
+==========
+$ minizinc --solver cp-sat --time-limit 20000 optimizar.mzn data/entrada1.dzn
+costT=369 cost1=2 cost2=6 cost3=3
+operador 6: 0000000011
+operador 12: 0011000000
+operador 1: 0000000000
+operador 4: 1000000000
+----------
+==========

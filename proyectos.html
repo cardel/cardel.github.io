@@ -32,24 +32,24 @@
       <div class="proyectos">
 
         <div class="proj">
-          <div class="proj-head"><span class="nombre">Gestión del espectro</span><span class="lang">Oz · C++ · PHP</span></div>
-          <p class="desc">Trabajo de grado: asignación del espectro radioeléctrico resuelta con programación por restricciones en Mozart/Oz y, en paralelo, con un algoritmo genético en C++, con interfaz web en PHP.</p>
-          <p class="highlight">Dos enfoques de optimización sobre un problema real de telecomunicaciones; base de dos publicaciones.</p>
-          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/gestionEspectro" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="demos/#gestionEspectro">&#9654; Demo</a></span>
-        </div>
-
-        <div class="proj">
-          <div class="proj-head"><span class="nombre">LAMFRIA</span><span class="lang">Python</span></div>
-          <p class="desc">Librería que calcula la dimensión multifractal de redes complejas con el método SandBox y evalúa su robustez ante ataques por azar, por grado y por centralidad.</p>
-          <p class="highlight">Tesis de maestría (2018), reescrita en 2026 sobre igraph con pruebas, Lean y Docker; probada en redes clásicas (karate de Zachary, levadura, <em>C. elegans</em>).</p>
-          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/lamFria" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="demos/#lamFria">&#9654; Demo</a></span>
-        </div>
-
-        <div class="proj">
           <div class="proj-head"><span class="nombre">Laboratorio remoto de control</span><span class="lang">Python · C++</span></div>
-          <p class="desc">Tesis de pregrado en Ingeniería Electrónica (Univalle, 2010): laboratorio remoto y virtual para enseñar control con un servomotor DC y un filtro Butterworth.</p>
-          <p class="highlight">Rehecha en 2026: modelos de la tesis en Python, firmware para ESP32 y un laboratorio en el navegador con el firmware en WebAssembly, CircuitJS y un Arduino Uno emulado con AVR8js.</p>
-          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/labremoto-control" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="demos/#labremoto">&#9654; Demo</a></span>
+          <p class="desc">Tesis de pregrado en Ingeniería Electrónica (Univalle, 2010): laboratorio remoto y virtual para enseñar fundamentos de control con un servomotor DC con freno y un filtro Butterworth. En 2010 corría sobre RTAI, Scicos y una tarjeta NI-6229.</p>
+          <p class="highlight">Rehecha en 2026: modelos de la tesis en Python y firmware en C++ para ESP32 y Arduino Uno. El laboratorio corre en el navegador, con el firmware compilado a WebAssembly, el filtro en CircuitJS y un Arduino Uno emulado con AVR8js. Los plazos del firmware se verifican con análisis de tiempo de respuesta y con TChecker.</p>
+          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/labremoto-control" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="https://cardel.github.io/labremoto-control/" target="_blank" rel="noopener">&#9654; Abrir el laboratorio</a><a class="repo-link" href="demos/#labremoto">Capturas &#8594;</a></span>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><span class="nombre">Gestión del espectro</span><span class="lang">Django · MiniZinc</span></div>
+          <p class="desc">Trabajo de grado (Univalle, 2012): aplicación web que asigna los canales de un rango de frecuencia a operadores con programación por restricciones y, como segundo aplicativo, con un algoritmo genético.</p>
+          <p class="highlight">Reescrita en 2026 sobre Django, MiniZinc y C++17. Reproduce las entradas del capítulo 9 de la tesis y en cinco de ellas halla costos menores que los publicados, que una cota inferior demostrada en Lean 4 certifica como óptimos. Base de dos publicaciones (8CCC 2013 e Ingeniare 2015).</p>
+          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/gestionEspectro" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="demos/#gestionEspectro">&#9654; Demo</a><a class="repo-link" href="https://doi.org/10.4067/S0718-33052015000400005" target="_blank" rel="noopener">Artículo &#8594;</a></span>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><span class="nombre">LAMFRIA</span><span class="lang">Python · igraph</span></div>
+          <p class="desc">Librería que calcula la dimensión multifractal de redes complejas con Box Covering y SandBox, elige los centros de las cajas con un algoritmo genético o con recocido simulado, y mide la robustez de la red ante seis tipos de ataque.</p>
+          <p class="highlight">Tesis de maestría (Univalle, 2018), reescrita en 2026 sobre igraph y numpy. La misma semilla da el mismo resultado, bit a bit, con cualquier número de procesos. Tiene pruebas, demostraciones en Lean 4 e imagen en Docker Hub, y trae redes clásicas como el club de karate de Zachary y <em>C. elegans</em>.</p>
+          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/lamFria" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="demos/#lamFria">&#9654; Demo</a><a class="repo-link" href="https://doi.org/10.1109/clei47609.2019.235096" target="_blank" rel="noopener">Artículo &#8594;</a></span>
         </div>
 
       </div>
@@ -92,6 +92,13 @@
           <p class="desc">Colección de prompts que convierten un LLM en un tutor socrático para tres cursos: Árboles y Grafos, Fundamentos de Lenguajes de Programación y Revisión Sistemática PRISMA.</p>
           <p class="highlight">Método socrático con pistas escalonadas, anclado a los textos guía; guía sin dar la solución.</p>
           <a class="repo-link" href="https://github.com/cardel/prompts-cursos" target="_blank" rel="noopener">Ver en GitHub &#8594;</a>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head"><span class="nombre">Actividades interactivas</span><span class="lang">JavaScript · HTML</span></div>
+          <p class="desc">Actividades que acompañan los apuntes de siete cursos, entre ellos Árboles y Grafos, Estructuras de Datos, FADA y Programación Funcional y Concurrente. Cada una es una página HTML con su JavaScript, sin dependencias externas.</p>
+          <p class="highlight">527 actividades, organizadas por curso y tema y no por número de clase, para que sirvan de un semestre a otro. El sitio de notas las monta como submódulo.</p>
+          <span class="card-links"><a class="repo-link" href="https://github.com/cardel/actividadesCursos" target="_blank" rel="noopener">Ver repo &#8594;</a><a class="demo-link" href="https://cardel.github.io/notasUniversidad/actividades/" target="_blank" rel="noopener">&#9654; Ver actividades</a></span>
         </div>
 
         <div class="proj">

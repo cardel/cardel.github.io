@@ -457,53 +457,19 @@ Fashion-MNIST, conjunto de test
     </section>
     <section class="demo" id="gestionEspectro">
       <div class="demo-head">
-        <h2>Gestión del espectro <span class="lang">C++</span></h2>
+        <h2>Gestión del espectro <span class="lang">Python · Django · MiniZinc · C++</span></h2>
         <a class="repo-link" href="https://github.com/cardel/gestionEspectro" target="_blank" rel="noopener">Ver repo &#8594;</a>
       </div>
-      <p class="desc">Componente de algoritmo genético del trabajo de grado: asignación del espectro radioeléctrico.</p>
-      <p class="cmd"><span>$</span> g++ -O2 genetico/genetico.cpp -o gen &amp;&amp; ./gen -i genetico/input -t 2 …</p>
-      <p class="note">Converge a una asignación factible: <strong>violations = 0</strong>, costo total 462. El programa emite un XML con la solución (canal por canal por operador); se muestra el encabezado.</p>
-      <pre class="out">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
-&lt;solutions authorXML=&quot;Carlos Andrés Delgado Saavedra&quot; &gt;
-	&lt;head solution=&quot;noOptima&quot;&gt;
-		&lt;geograficAssignationType&gt;0&lt;/geograficAssignationType&gt;
-		&lt;geograficAssignationID&gt;0&lt;/geograficAssignationID&gt;
-		&lt;frequencyBand&gt;1&lt;/frequencyBand&gt;
-		&lt;frequencyRank&gt;1&lt;/frequencyRank&gt;
-		&lt;channelsNumber&gt;12&lt;/channelsNumber&gt;
-		&lt;operatorsNumber&gt;5&lt;/operatorsNumber&gt;
-		&lt;channelSeparation&gt;1&lt;/channelSeparation&gt;
-		&lt;numberOperatorPerChannel&gt;1&lt;/numberOperatorPerChannel&gt;
-		&lt;considerTop&gt;true&lt;/considerTop&gt;
-		&lt;staticAssignation&gt;true&lt;/staticAssignation&gt;
-		&lt;considerSeparation&gt;true&lt;/considerSeparation&gt;
-		&lt;numSolutions&gt;3&lt;/numSolutions&gt;
-		&lt;executionTime&gt;2.000005&lt;/executionTime&gt;
-	&lt;/head&gt;
-	&lt;solution id=&quot;0&quot;&gt;
-		&lt;costs&gt;
-			&lt;violations&gt;0&lt;/violations&gt;
-			&lt;blocksNumber&gt;7&lt;/blocksNumber&gt;
-			&lt;difChannelNumberMaxBlockFree&gt;1&lt;/difChannelNumberMaxBlockFree&gt;
-			&lt;channelNumberUseless&gt;6&lt;/channelNumberUseless&gt;
-			&lt;totalCost&gt;462&lt;/totalCost&gt;
-		&lt;/costs&gt;
-		&lt;report&gt;
-			&lt;operator name=&quot;2&quot;&gt;
-				&lt;channels&gt;
-					&lt;channel ID=&quot;0&quot;&gt; 1 &lt;/channel&gt;
-					&lt;channel ID=&quot;1&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;2&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;3&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;4&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;5&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;6&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;7&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;8&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;9&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;10&quot;&gt; 0 &lt;/channel&gt;
-					&lt;channel ID=&quot;11&quot;&gt; 0 &lt;/channel&gt;
-… (recortado)</pre>
+      <p class="desc">El modelo de asignación de canales de la tesis, ahora en MiniZinc, resuelve la entrada <code>entrada1</code> del repositorio de 2012: diez canales y cuatro operadores, de los cuales dos piden canales.</p>
+      <p class="cmd"><span>$</span> minizinc --solver gecode --time-limit 20000 solver/optimizar.mzn solver/data/entrada1.dzn</p>
+      <p class="note">Gecode, Chuffed y OR-Tools CP-SAT llegan a la misma asignación y agotan la búsqueda (la línea <code>==========</code>), así que el costo 369 es óptimo. Cada fila marca con 1 los canales del operador. El código de 2012 contaba los bloques de todos los operadores y daba 402 en esta entrada; la tesis cuenta solo los de quienes solicitan. Corrido con MiniZinc 2.11.1 sobre el commit <code>f730099</code>.</p>
+      <pre class="out">costT=369 cost1=2 cost2=6 cost3=3
+operador 6: 0000000011
+operador 12: 0011000000
+operador 1: 0000000000
+operador 4: 1000000000
+----------
+==========</pre>
     </section>
     <section class="demo" id="FLP">
       <div class="demo-head">
@@ -614,7 +580,7 @@ cte= 1 n= 16384 val: 58975.0 58975.0
     </section>
     <section class="demo" id="lamFria">
       <div class="demo-head">
-        <h2>LAMFRIA — multifractalidad en redes <span class="lang">Python</span></h2>
+        <h2>LAMFRIA: multifractalidad en redes <span class="lang">Python · igraph</span></h2>
         <a class="repo-link" href="https://github.com/cardel/lamFria" target="_blank" rel="noopener">Ver repo &#8594;</a>
       </div>
       <p class="desc">Figuras científicas del proyecto: R-index frente al diferencial multifractal ΔD_q bajo ataques por azar, por grado y por centralidad.</p>
@@ -624,13 +590,17 @@ cte= 1 n= 16384 val: 58975.0 58975.0
     </section>
     <section class="demo" id="labremoto">
       <div class="demo-head">
-        <h2>Laboratorio remoto y virtual de control <span class="lang">Python · C++</span></h2>
+        <h2>Laboratorio remoto y virtual de control <span class="lang">Python · C++ · WebAssembly</span></h2>
         <a class="repo-link" href="https://github.com/cardel/labremoto-control" target="_blank" rel="noopener">Ver repo &#8594;</a>
       </div>
-      <p class="desc">Tesis de pregrado de 2010 rehecha: el lazo del firmware del ESP32 compilado a WebAssembly controla el modelo del servomotor identificado en la tesis.</p>
+      <p class="desc">Tesis de pregrado de 2010 rehecha: el lazo del firmware del ESP32, compilado a WebAssembly, controla el modelo del servomotor identificado en la tesis o un motor DC físico con freno.</p>
       <p class="cmd"><span>$</span> make pruebas &amp;&amp; make probar-web</p>
       <p class="note">El laboratorio corre en el navegador: <a href="https://cardel.github.io/labremoto-control/" target="_blank" rel="noopener">abrir el laboratorio</a>. Pestaña Servo con el contador de flancos de la tesis:</p>
       <img class="shot" src="assets/labremoto-servo.png" alt="Respuesta al escalón del servo con PI, medida con el contador de flancos de la tesis" />
+      <p class="note">La misma pestaña con el motor DC físico y el freno, que entra a los cinco segundos: la velocidad cae, el PI sube la acción de control y la corriente de armadura crece con la carga.</p>
+      <img class="shot" src="assets/labremoto-motor.png" alt="Pestaña Servo con el motor DC y el freno: velocidad, acción de control y corriente de armadura" />
+      <p class="note">Pestaña Microcontrolador: un Arduino Uno emulado con AVR8js corre el <code>.hex</code> del firmware y cierra el lazo por sus pines, con el monitor serie y los registros del ATmega328P a la vista.</p>
+      <img class="shot" src="assets/labremoto-micro.png" alt="Arduino Uno emulado con AVR8js controlando el motor por sus pines, con monitor serie y registros" />
     </section>
   </main>
 
