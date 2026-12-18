@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="portafolio">
   <div class="topbar">
     <a class="volver" href="index.html">&#8592; Volver al inicio</a>
   </div>
@@ -20,43 +20,292 @@
       <div class="monogram" aria-hidden="true">CD</div>
       <div>
         <h1>Proyectos</h1>
-        <p class="tagline">Una selección de mis repositorios públicos: investigación, software y material docente de código abierto. Todo el código vive en <a href="https://github.com/cardel" target="_blank" rel="noopener">github.com/cardel</a>.</p>
+        <p class="tagline">Una selección de mis repositorios públicos: investigación, software y material docente de código abierto. Incluye los trabajos de grado que he dirigido. El código vive en <a href="https://github.com/cardel" target="_blank" rel="noopener">github.com/cardel</a>.</p>
       </div>
     </div>
   </header>
 
-  <main class="doc wrap">
+  <main class="doc wrap" data-tabs="Secciones de proyectos">
 
-    <section id="probar">
+    <section id="probar" data-tab="Para probar">
       <h2>Para probar en el navegador</h2>
-      <ul>
-        <li><a href="https://flp-viewer-818127856033.us-central1.run.app/" target="_blank" rel="noopener">FLP Viewer</a> (proyecto dirigido): intérpretes en Racket, con su árbol, sus ambientes y pistas cuando sale un error.</li>
-        <li><a href="https://espectro-demo-818127856033.us-central1.run.app/" target="_blank" rel="noopener">Gestión del espectro</a>: la aplicación completa, que asigna canales a operadores.</li>
-        <li><a href="https://cardel.github.io/gestionEspectro/" target="_blank" rel="noopener">Repartir una banda</a>: el mismo problema para resolverlo a mano.</li>
-        <li><a href="https://cardel.github.io/electivasprofesionales/" target="_blank" rel="noopener">Reconocer un dígito</a>: se dibuja un número y una red neuronal lo identifica.</li>
-        <li><a href="https://cardel.github.io/prisioneroevolutivo/" target="_blank" rel="noopener">Prisionero evolutivo</a>: el dilema del prisionero con estrategias que evolucionan.</li>
-        <li><a href="https://cardel.github.io/lamFria/" target="_blank" rel="noopener">LAMFRIA</a>: multifractalidad en redes complejas.</li>
-        <li><a href="https://cardel.github.io/labremoto-control/" target="_blank" rel="noopener">Laboratorio de control</a>: un servomotor y un filtro con el firmware real.</li>
-        <li><a href="https://cardel.github.io/piano-midi-practice/app/" target="_blank" rel="noopener">Piano MIDI Practice</a>: práctica de canciones con un teclado MIDI o en modo demostración.</li>
-      </ul>
-      <p>FLP Viewer y Gestión del espectro se apagan cuando nadie los usa y la primera carga puede tardar unos segundos.</p>
+      <div class="demos-grid">
+        <a class="demo-card" href="https://flp-viewer-818127856033.us-central1.run.app/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#127795;</span>
+          <span class="titulo">FLP Viewer</span>
+          <span class="sub">Intérpretes en Racket, con su árbol, sus ambientes y pistas cuando sale un error. Proyecto dirigido.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://espectro-demo-818127856033.us-central1.run.app/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#128225;</span>
+          <span class="titulo">Gestión del espectro</span>
+          <span class="sub">La aplicación completa, que asigna canales a operadores.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://cardel.github.io/gestionEspectro/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#129513;</span>
+          <span class="titulo">Repartir una banda</span>
+          <span class="sub">El mismo problema del espectro, para resolverlo a mano.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://cardel.github.io/electivasprofesionales/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#9999;&#65039;</span>
+          <span class="titulo">Reconocer un dígito</span>
+          <span class="sub">Se dibuja un número y una red neuronal lo identifica.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://cardel.github.io/prisioneroevolutivo/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#129309;</span>
+          <span class="titulo">Prisionero evolutivo</span>
+          <span class="sub">El dilema del prisionero con estrategias que evolucionan.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://cardel.github.io/lamFria/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#128376;&#65039;</span>
+          <span class="titulo">LAMFRIA</span>
+          <span class="sub">Multifractalidad en redes complejas.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://cardel.github.io/labremoto-control/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#9881;&#65039;</span>
+          <span class="titulo">Laboratorio de control</span>
+          <span class="sub">Un servomotor y un filtro con el firmware real.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+        <a class="demo-card" href="https://cardel.github.io/piano-midi-practice/app/" target="_blank" rel="noopener">
+          <span class="icono" aria-hidden="true">&#127929;</span>
+          <span class="titulo">Piano MIDI Practice</span>
+          <span class="sub">Práctica de canciones con un teclado MIDI o en modo demostración.</span>
+          <span class="abrir">Abrir <span aria-hidden="true">&#8594;</span></span>
+        </a>
+      </div>
+      <p class="nota">FLP Viewer y Gestión del espectro se apagan cuando nadie los usa y la primera carga puede tardar unos segundos.</p>
     </section>
 
-    <section id="dirigidos">
+    <section id="dirigidos" data-tab="Proyectos dirigidos">
       <h2>Proyectos dirigidos</h2>
-      <div class="proyectos" style="grid-template-columns: 1fr">
-
-        <div class="proj">
-          <div class="proj-head"><span class="nombre">FLP Viewer</span><span class="lang">Next.js · Racket</span></div>
-          <p class="desc">Trabajo de grado (Univalle) de <strong>Jota Emilio López Ramírez</strong> y <strong>Esmeralda Rivas Guzmán</strong>, que dirigí. Ejecuta los intérpretes del curso de Fundamentos de Lenguajes de Programación y muestra el árbol de sintaxis y los ambientes de cada expresión.</p>
-          <p class="highlight">Mi versión de prueba agrega cuentas y pistas escritas por un modelo de lenguaje cuando sale un error: una pregunta, qué significa el mensaje y dónde mirar, sin dar la solución.</p>
-          <span class="card-links"><a class="repo-link" href="https://github.com/Esmeralda-RG/flp-viewer" target="_blank" rel="noopener">Repo original &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C44-flp-viewer/tree/ayuda-ia" target="_blank" rel="noopener">Mi versión con pistas &#8594;</a><a class="demo-link" href="https://flp-viewer-818127856033.us-central1.run.app/" target="_blank" rel="noopener">&#9654; Abrir el visor</a><a class="repo-link" href="demos/#flp-viewer">Capturas &#8594;</a></span>
+      <p class="intro">Trabajos de grado de Ingeniería de Sistemas de la Universidad del Valle, sede Tuluá, que dirigí o codirigí. El código está en <a href="https://github.com/cardel-trabajos-de-grado" target="_blank" rel="noopener">github.com/cardel-trabajos-de-grado</a>.</p>
+      <div data-tabs="Temas de los proyectos dirigidos">
+        <div id="educacion" data-tab="Educación" data-cuenta="7">
+          <h3>Educación y aprendizaje</h3>
+          <div class="proyectos">
+          <article class="proj ancha">
+            <div class="proj-head"><span class="nombre">FLP Viewer</span><span class="anio">2026</span></div>
+            <p class="autores">Jota Emilio López Ramírez y Esmeralda Rivas Guzmán</p>
+            <p class="desc">Ejecuta los intérpretes del curso de Fundamentos de Interpretación y Compilación de Lenguajes de Programación y muestra el árbol de sintaxis y los ambientes de cada expresión. Mi versión de prueba agrega pistas escritas por un modelo de lenguaje cuando sale un error, sin dar la solución.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Next.js</li><li>Racket</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/Esmeralda-RG/flp-viewer" target="_blank" rel="noopener">Repo original &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C44-flp-viewer/tree/ayuda-ia" target="_blank" rel="noopener">Mi versión con pistas &#8594;</a><a class="demo-link" href="https://flp-viewer-818127856033.us-central1.run.app/" target="_blank" rel="noopener">&#9654; Abrir</a><a class="repo-link" href="demos/#flp-viewer">Capturas &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Tutor de programación funcional</span><span class="anio">2026</span></div>
+            <p class="autores">Juan Esteban López Aránzazu</p>
+            <p class="desc">Tutor conversacional que guía con preguntas y consulta los materiales del curso antes de responder. Una primera versión cubría programación en general.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>React</li><li>TypeScript</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C47-tutor-fp" target="_blank" rel="noopener">Repo &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C47-code-tutor-ai" target="_blank" rel="noopener">Primera versión &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">FLP Chat</span><span class="anio">2026</span></div>
+            <p class="autores">Juan Camilo Henao Gallego</p>
+            <p class="desc">Asistente que responde preguntas con los videos, notas, presentaciones y ejemplos del curso, y recomienda a cada estudiante qué material revisar.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>FastAPI</li><li>React</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C24-FLP_RAG_GEMINI" target="_blank" rel="noopener">Servidor &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C24-FRONT-CHAT-FLP" target="_blank" rel="noopener">Interfaz &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">AgroSenior</span><span class="anio">2025</span></div>
+            <p class="autores">Juan Felipe Alarcón Sánchez</p>
+            <p class="desc">Aplicación web para que adultos mayores de Tuluá aprendan agricultura urbana, con lecciones narradas, simulaciones y un foro.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Next.js</li><li>NestJS</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C22-AgroSenior-backend" target="_blank" rel="noopener">Servidor &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C22-AgroSenior-frontend" target="_blank" rel="noopener">Interfaz &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">ConagonSynth</span><span class="anio">2023</span></div>
+            <p class="autores">Juan Camilo Aragón García y Juan David Rincón Cuadros</p>
+            <p class="desc">Sintetizador de audio que corre en el navegador, con siete objetos virtuales de aprendizaje para enseñar diseño de sonido.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>JavaScript</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C34-ConagonSynth" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">ITEnglish</span><span class="anio">2021</span></div>
+            <p class="autores">Joan Sebastián Díaz Ocampo</p>
+            <p class="desc">Aplicación móvil para practicar inglés técnico de ingeniería de software con preguntas, pronunciación, escucha y ahorcado. La probaron 29 egresados.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Android</li><li>Java</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C17-TGAppPro" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Física para grado 10°</span><span class="anio">2018</span></div>
+            <p class="autores">Johan Sebastián Cárdenas Sánchez y Natalia Rubiano Silva</p>
+            <p class="desc">Aplicación web de cinemática para la Institución Educativa Juan María Céspedes, que cambia la navegación según el estilo cognitivo del estudiante. El repositorio guarda solo el proyecto inicial.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Laravel</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C04-SistemaHipermediaAdaptativoFisica" target="_blank" rel="noopener">Proyecto inicial &#8594;</a></span>
+          </article>
+          </div>
         </div>
-
+        <div id="videojuegos" data-tab="Videojuegos" data-cuenta="3">
+          <h3>Videojuegos</h3>
+          <div class="proyectos">
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Videojuego para aprender a programar</span><span class="anio">2024</span></div>
+            <p class="autores">Cristian Ávila Rodas</p>
+            <p class="desc">Juego de plataformas con desafíos de vectores y matrices, recursión e interfaz gráfica, para Fundamentos de Programación Imperativa. Lo evaluaron 30 estudiantes.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C20-videojuego-fpi" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Compañero con IA en un shooter</span><span class="anio">2021</span></div>
+            <p class="autores">Michael Stivens Palacios Gaviria y Luis Alberto Romero Castro</p>
+            <p class="desc">Adapta dos técnicas de aprendizaje, NEAT y SARSA λ, a un personaje que acompaña al jugador en un videojuego de disparos.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Unity</li><li>C#</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C16-ProyectoDeGradoIAShooter" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">SEA, Ser Emocional Artificial</span><span class="anio">2018</span></div>
+            <p class="autores">Miguel Ángel Askar Rodríguez y Danny Fernando Cruz Arango</p>
+            <p class="desc">Simulador en el que una multitud de personajes se mueve, se reproduce y muere según sus emociones.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>C++</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C06-ProyectoSEA" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          </div>
+        </div>
+        <div id="recomendacion" data-tab="Recomendación" data-cuenta="5">
+          <h3>Sistemas de recomendación</h3>
+          <div class="proyectos">
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">TheraSound</span><span class="anio">2026</span></div>
+            <p class="autores">Johan Alejandro Moreno Gil</p>
+            <p class="desc">El usuario conversa con un asistente, que estima su estado emocional y arma una lista de reproducción que va de esa emoción a otra más favorable.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>NestJS</li><li>Next.js</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C41-therasound-backend" target="_blank" rel="noopener">Servidor &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C41-therasound-frontend" target="_blank" rel="noopener">Interfaz &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">AnimeDev</span><span class="anio">2026</span></div>
+            <p class="autores">Daniel José Cuestas Parada</p>
+            <p class="desc">Aplicación Android que recomienda anime según las preferencias y el uso de cada persona, con trivias y fichas culturales.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Kotlin</li><li>NestJS</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C42-AnimeDev2.0" target="_blank" rel="noopener">Aplicación &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C42-AnimeDev2.0_Backend" target="_blank" rel="noopener">Servidor &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Wheel Wise</span><span class="anio">2024</span></div>
+            <p class="autores">Robinson López Sanclemente</p>
+            <p class="desc">Recomienda motocicletas según el presupuesto y el estilo que elige el usuario, con un asistente conversacional para resolver dudas.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>TypeScript</li><li>Supabase</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C39-wheel-wise--" target="_blank" rel="noopener">Repo &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C39-wheel-whise-db-util-master" target="_blank" rel="noopener">Catálogo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">BecasApp</span><span class="anio">2022</span></div>
+            <p class="autores">Daniel Vargas Cano y Carlos Andrés Jiménez Castrillón</p>
+            <p class="desc">Busca convocatorias de becas en ciencias de la computación para colombianos y recomienda las que se acercan a los intereses de cada persona.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Android</li><li>Flask</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C18-Aplicacion-de-becas" target="_blank" rel="noopener">Aplicación &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Rutinas de ejercicio cardiovascular</span><span class="anio">2021</span></div>
+            <p class="autores">Paola Andrea Lenis Franco</p>
+            <p class="desc">Prototipo que sugiere rutinas de baja intensidad a personas con problemas cardiovasculares, con filtrado colaborativo.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Django</li><li>Ionic</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C15-Backend" target="_blank" rel="noopener">Servidor &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C15-Frontend-TG" target="_blank" rel="noopener">Aplicación móvil &#8594;</a></span>
+          </article>
+          </div>
+        </div>
+        <div id="ingenieria" data-tab="Software y seguridad" data-cuenta="5">
+          <h3>Ingeniería de software y seguridad</h3>
+          <div class="proyectos">
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">PuntAI</span><span class="anio">2026</span></div>
+            <p class="autores">Juan David Valencia Montalvo</p>
+            <p class="desc">Aplicación web que evalúa qué tan efectivas son las pruebas unitarias de un estudiante, con apoyo de inteligencia artificial generativa.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>FastAPI</li><li>Python</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C48-puntai" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">DevSecOps Engine</span><span class="anio">2026</span></div>
+            <p class="autores">Jhojan Stiven Castaño Jejen y Juan Manuel Arango Rodas</p>
+            <p class="desc">Flujo reutilizable que analiza la seguridad de un proyecto y decide si se puede desplegar con tres criterios: umbrales de severidad, un modelo de lenguaje y SSVC.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>GitHub Actions</li><li>Python</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C45-devsecops-engine" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Hephaestus</span><span class="anio">2025</span></div>
+            <p class="autores">Juan Felipe Jaramillo Losada</p>
+            <p class="desc">Genera flujos de integración y despliegue continuos para GitHub Actions a partir de un formulario, con una explicación de cada sección. Dirigido a pequeñas y medianas empresas.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Spring Boot</li><li>React</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C21-Hephaestus" target="_blank" rel="noopener">Servidor &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C21-Hephaestus_client" target="_blank" rel="noopener">Interfaz &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Mutación de la configuración de Flask</span><span class="anio">2025</span></div>
+            <p class="autores">Harold Andrés Montaño Hurtado y Juan Steban Veloza Guevara</p>
+            <p class="desc">Genera versiones inseguras de la configuración de una aplicación Flask para comprobar si sus pruebas las detectan.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Python</li><li>Flask</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C23-cors_cfg_security" target="_blank" rel="noopener">Generador &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C23-Prueba2" target="_blank" rel="noopener">Caso de estudio &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">ANAUJ</span><span class="anio">2016</span></div>
+            <p class="autores">Héctor Mauricio Cabrera Murillo Mejía</p>
+            <p class="desc">Herramienta CASE que genera una aplicación web prototipo a partir del esquema de una base de datos.</p>
+            <p class="highlight">Codirector: Víctor Andrés Bucheli Guerrero.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Racket</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C01-anauj" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          </div>
+        </div>
+        <div id="organizaciones" data-tab="Organizaciones" data-cuenta="4">
+          <h3>Soluciones para organizaciones</h3>
+          <div class="proyectos">
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Asignación de salones</span><span class="anio">2022</span></div>
+            <p class="autores">Jhojan Alexander Velásquez Erazo</p>
+            <p class="desc">Arma los horarios de la sede Tuluá y asigna los salones con programación por restricciones.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>MiniZinc</li><li>React</li><li>Flask</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C26-BackEndAsignacionSalones" target="_blank" rel="noopener">Servidor &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C26-Asignacion-de-Salones" target="_blank" rel="noopener">Modelos e interfaz &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Buscador de resoluciones</span><span class="anio">2021</span></div>
+            <p class="autores">Mateo Echeverry Correa y Camilo Rebellón Girón</p>
+            <p class="desc">Encuentra resoluciones de la Universidad del Valle por cercanía de significado con la consulta, sobre textos leídos con OCR.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Django</li><li>gensim</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C27-AplicativoTesis" target="_blank" rel="noopener">Aplicación &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C27-PLNTesis" target="_blank" rel="noopener">Procesamiento &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Aplicación web para un restaurante</span><span class="anio">2026</span></div>
+            <p class="autores">Luis Miguel Parra Rivillas</p>
+            <p class="highlight">Codirigido con Joshua David Triana Madrid.</p>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Aplicación móvil para un restaurante</span><span class="anio">2024</span></div>
+            <p class="autores">Juan Pablo Parra Rivillas</p>
+          </article>
+          </div>
+        </div>
+        <div id="comunidad" data-tab="Salud y comunidad" data-cuenta="3">
+          <h3>Salud, bienestar y comunidad</h3>
+          <div class="proyectos">
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">Stay</span><span class="anio">2026</span></div>
+            <p class="autores">Sebastián Cifuentes Flórez y Juan Manuel Hoyos Contreras</p>
+            <p class="desc">Aplicación móvil para descubrir lugares, eventos y negocios de Tuluá, que arma itinerarios con inteligencia artificial.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>React Native</li><li>AWS Lambda</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C46-stay-front" target="_blank" rel="noopener">Aplicación &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C46-stay-serverless-app" target="_blank" rel="noopener">Servidor &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">EcoAves</span><span class="anio">2024</span></div>
+            <p class="autores">Anderson Calderón Guevara y Joan Manuel Calderón Gutiérrez</p>
+            <p class="desc">Aplicación móvil para conocer las aves de la Laguna de Sonso, con una guía de especies, lecciones con cuestionario y un juego de memoria.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>React Native</li><li>Firebase</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C38-ecoavesapp-master" target="_blank" rel="noopener">Repo &#8594;</a></span>
+          </article>
+          <article class="proj">
+            <div class="proj-head"><span class="nombre">ACODSEVEC</span><span class="anio">2016</span></div>
+            <p class="autores">Carlos Andrés Cabrera Matabajoy y Christian David Noreña Valencia</p>
+            <p class="desc">Compara dos sistemas expertos que proponen un diagnóstico presuntivo de enfermedades caninas a partir de los síntomas.</p>
+            <p class="highlight">Director: Joshua David Triana Madrid; fui codirector.</p>
+            <ul class="tecs" aria-label="Tecnologías"><li>Java</li></ul>
+            <span class="card-links"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C02-Acodsevec" target="_blank" rel="noopener">Conteo de síntomas &#8594;</a><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevecGUI" target="_blank" rel="noopener">TF-IDF &#8594;</a></span>
+          </article>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section>
+    <section id="investigacion" data-tab="Investigación">
       <h2>Investigación</h2>
       <div class="proyectos">
 
@@ -84,7 +333,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="software" data-tab="Software">
       <h2>Software y algoritmos</h2>
       <div class="proyectos">
 
@@ -119,7 +368,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="docencia" data-tab="Material docente">
       <h2>Material docente de código abierto</h2>
       <div class="proyectos">
 
@@ -169,6 +418,7 @@
       <a href="https://github.com/cardel" target="_blank" rel="noopener">github.com/cardel</a>
     </p>
   </footer>
+  <script src="tabs.js"></script>
 </body>
 
 </html>
