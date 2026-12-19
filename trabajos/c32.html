@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predicción en giros postales | Trabajo de grado</title>
+  <meta name="description" content="Red neuronal que predice en qué rango caerá la cantidad de transacciones de un servicio de giros postales. Se entrenó con datos de SuperGIROS y se pensó como apoyo a la planeación comercial de la empresa." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#organizaciones">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Predicción en giros postales</h1>
+        <p class="tagline">Red neuronal que predice en qué rango caerá la cantidad de transacciones de un servicio de giros postales. Se entrenó con datos de SuperGIROS y se pensó como apoyo a la planeación comercial de la empresa.</p>
+        <p class="credito">Trabajo de grado de José Ignacio Herrera Martínez, Universidad del Valle, sede Tuluá, 2022. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Diseño de un agente para la predicción de patrones de consumo en servicios de giros postales</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>El problema</h2>
+      <p>Una empresa de giros gasta dinero en campañas para promover sus servicios. Si sabe qué producto se va a usar más y en qué época, puede dirigir mejor esa inversión. El análisis de tendencias lo suelen hacer personas especializadas.</p>
+      <p>El trabajo buscó predecir el consumo a partir del historial de transacciones de SuperGIROS. La empresa entregó los datos sin información que identificara a remitentes ni beneficiarios.</p>
+    </section>
+    <section>
+      <h2>Preparación de los datos</h2>
+      <p>El historial, con resúmenes de transacciones de 2018 a 2021, tenía inconsistencias, como tipos de transacción duplicados. Se limpió en Azure Databricks en tres capas: datos sin procesar, datos depurados y datos listos para el análisis. En el paso entre capas se buscaron errores, valores atípicos y campos vacíos.</p>
+      <p>Después, cada variable se convirtió en dígitos binarios, que son las entradas y salidas de la red.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Variable</th><th>Dígitos</th><th>Uso en la red</th></tr></thead>
+        <tbody><tr><td>Mes</td><td>4</td><td>Entrada</td></tr><tr><td>Semana del mes</td><td>3</td><td>Entrada</td></tr><tr><td>Empresa colaboradora</td><td>4</td><td>Entrada</td></tr><tr><td>Tipo de transacción</td><td>3</td><td>Entrada</td></tr><tr><td>Rango de cantidad de transacciones</td><td>4</td><td>Salida</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c32-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c32-1.webp" width="1142" height="774" loading="lazy" alt="Curva roja del porcentaje de acierto según el número de casos, que sube desde el caso 500 y termina cerca de 90 %"></a><figcaption>Porcentaje de acierto acumulado según el número de casos procesados. <span>Documento, p. 46.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c32-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c32-2.webp" width="1300" height="630" loading="lazy" alt="Matriz de diez por diez con los aciertos en verde en la diagonal y los errores en rojo, con 5.043 casos y 90,86 % de precisión"></a><figcaption>Matriz de confusión de los diez rangos: las filas son la predicción y las columnas, el valor real. <span>Documento, p. 47.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c32-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c32-3.webp" width="1300" height="1301" loading="lazy" alt="Red de cuatro columnas de neuronas conectadas, con 14, 9, 6 y 4 neuronas"></a><figcaption>Estructura de la red neuronal, de las 14 entradas a las 4 salidas. <span>Documento, p. 43.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c32-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c32-4.webp" width="1015" height="804" loading="lazy" alt="Diagrama de flujo que va de la configuración y la lectura de datos al entrenamiento, la evaluación y el almacenamiento"></a><figcaption>Pasos del programa en Azure Databricks. <span>Documento, p. 44.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c32-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c32-5.webp" width="1134" height="876" loading="lazy" alt="Línea que baja de 0,52 con dos grupos a 0,35 con diez grupos"></a><figcaption>Coeficiente de silueta según el número de grupos: un valor más alto indica grupos mejor separados. <span>Documento, p. 37.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Por qué diez rangos</h2>
+      <p>La red predice un rango de cantidad de transacciones y deja por fuera el número exacto. Para definir cuántos rangos usar se agruparon los datos con K-means y se midió la calidad de cada agrupación con el coeficiente de silueta. El análisis favoreció pocos grupos, hasta cuatro.</p>
+      <p>Agentes y comerciales del negocio recomendaron diez, porque cuatro rangos resultaban muy amplios. Se probó con diez y se dejó la opción de volver a cuatro si el acierto bajaba del 80 %.</p>
+    </section>
+    <section>
+      <h2>La red neuronal</h2>
+      <p>Se programó un perceptrón multicapa, una red en la que cada capa de neuronas alimenta a la siguiente. Tiene 14 neuronas de entrada, dos capas ocultas de 9 y 6, y 4 de salida. Los pesos empezaron con valores al azar entre -1 y 1, y el factor de aprendizaje fue 0,1.</p>
+      <p>El programa lee los archivos, define los parámetros, entrena la red, calcula los aciertos y guarda los resultados. Con esa configuración no se pudo entrenar en un computador personal por falta de recursos, así que se ejecutó en la nube.</p>
+    </section>
+    <section>
+      <h2>Resultados</h2>
+      <p>El plan fue entrenar con las transacciones de 2018 y 2019 y evaluar con las de 2020. En la matriz de confusión, que cruza el rango predicho con el real, la red acertó en el 90,86 % de 5.043 casos. Ninguna confusión entre dos rangos pasó de 10 casos.</p>
+      <p>El acierto acumulado estuvo por debajo del 25 % en casi todos los primeros 500 casos, subió después y terminó cerca del 90 %.</p>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>El documento llama a los mismos 5.043 casos de entrenamiento y de prueba, y no indica cuántos corresponden a cada año. Con esa información no se puede saber cuánto acertaría la red con datos nuevos.</p>
+      <p>La base de transacciones no se entregó a la universidad por las políticas de la empresa. Como trabajo futuro se propuso ajustar el número de capas, las neuronas y los demás parámetros.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Python</li><li>PySpark</li><li>Azure Databricks</li><li>Azure Data Lake</li><li>SQL</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#organizaciones">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

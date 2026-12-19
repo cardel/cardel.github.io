@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aplicación web para un restaurante | Trabajo de grado</title>
+  <meta name="description" content="EZFood es una aplicación web para que un restaurante pequeño registre pedidos, cobros, gastos e inventario, con un chatbot que responde preguntas sobre esos datos." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#organizaciones">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Aplicación web para un restaurante</h1>
+        <p class="tagline">EZFood es una aplicación web para que un restaurante pequeño registre pedidos, cobros, gastos e inventario, con un chatbot que responde preguntas sobre esos datos.</p>
+        <p class="credito">Trabajo de grado de Luis Miguel Parra Rivillas, Universidad del Valle, sede Tuluá, 2026. Director: Joshua David Triana Madrid. Codirector: Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Prototipo de aplicación web y chatbot para la gestión y facturación de las ventas del restaurante Santa Clara Gourmet del municipio de Bugalagrande</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Pedidos en papel y facturas a mano</h2>
+      <p>Los pedidos se tomaban con papel y lapicero, y el único mesero caminaba hasta la cocina para entregarlos. En los días de más clientes se confundían los platos servidos con los pendientes. Además, cada factura electrónica exigía entrar a mano al portal de la DIAN, la autoridad tributaria colombiana. Así lo mostraron una visita de observación y una entrevista con la gerente.</p>
+    </section>
+    <section>
+      <h2>Los módulos de EZFood</h2>
+      <p>El módulo de Caja sigue el pedido completo: se elige la mesa, se agregan los platos y la orden queda en preparación. Al cobrar, se escribe el efectivo recibido y el sistema calcula el cambio. Si el dinero no alcanza, el botón de pago permanece bloqueado. La orden pagada se suma a los ingresos.</p>
+      <ul>
+        <li>Inventario: registro de los insumos.</li>
+        <li>Balance: ingresos, gastos y diferencia entre ambos.</li>
+        <li>Platos y Clientes: catálogo del menú y datos para facturar.</li>
+        <li>Factura Electrónica: une una orden con un cliente y calcula el impuesto al consumo del 8 %.</li>
+        <li>Toma de pedidos en el celular: se agregó a la aplicación móvil que Juan Pablo Parra Rivillas había desarrollado para el restaurante, y envía las órdenes a Caja.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c43-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c43-1.webp" width="1266" height="736" loading="lazy" alt="Maqueta con barra lateral naranja y cuatro tarjetas: Caja, Factura Electrónica, Gestión y EZBot"></a><figcaption>Maqueta de la pantalla principal. <span>Documento, p. 34.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c43-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c43-2.webp" width="1300" height="741" loading="lazy" alt="Maqueta con una lista desplegable a la izquierda y un recuadro de servicio con cinco renglones, total y botón Facturar a la derecha"></a><figcaption>Maqueta del módulo de Caja, con la selección a la izquierda y el resumen del servicio a la derecha. <span>Documento, p. 35.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c43-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c43-3.webp" width="1300" height="756" loading="lazy" alt="Maqueta con un panel de ingresos, uno de gastos, el balance al pie y botones para registrar ingresos y gastos"></a><figcaption>Maqueta del módulo de Balance. <span>Documento, p. 40.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c43-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c43-5.webp" width="483" height="876" loading="lazy" alt="Maqueta de celular con cuatro platos, la mesa, la lista de platos elegidos y el botón Crear Orden"></a><figcaption>Maqueta de la toma de pedidos en el celular del mesero. <span>Documento, p. 56.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c43-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c43-4.webp" width="1103" height="536" loading="lazy" alt="Diagrama en el que Blazor se conecta con Node.js, y Node.js con Groq y con Cloud Firestore"></a><figcaption>Componentes que intervienen en una consulta a EZBot. <span>Documento, p. 51.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c43-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c43-6.webp" width="1300" height="604" loading="lazy" alt="Gráfica de barras con la calificación de dos usuarios en 13 preguntas, casi todas en 4 sobre 5"></a><figcaption>Calificaciones de los dos usuarios en la encuesta. P2 pregunta si el sistema es complejo, de modo que un valor bajo es favorable. <span>Documento, p. 67.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Cómo responde el chatbot EZBot</h2>
+      <p>El administrador escribe una pregunta y escoge un modo: general, administrador o financiero. El servidor consulta las órdenes, los gastos, los insumos y los platos, y calcula los totales. Con eso y la pregunta arma una instrucción para el modelo de lenguaje Llama 3.3 70B, al que accede por el servicio Groq. Solo se envían las últimas 20 órdenes para no superar el límite de texto del modelo.</p>
+    </section>
+    <section>
+      <h2>Facturación en ambiente de pruebas</h2>
+      <p>Las facturas no tienen validez fiscal. La conexión con la DIAN exige una habilitación y un certificado digital que quedaron fuera del trabajo. En su lugar se programó un servicio local que imita la validación: acepta o rechaza la factura y calcula su código único (CUFE) con la fórmula oficial. En las pruebas aceptó una factura válida y rechazó otras dos, una sin el NIT del emisor y otra con total en cero.</p>
+    </section>
+    <section>
+      <h2>Resultados con dos usuarios y ocho preguntas</h2>
+      <p>El restaurante usó el prototipo durante una semana. Después respondieron una encuesta la gerente y el auxiliar tecnológico, los dos usuarios directos. El promedio fue de 4,08 sobre 5. Caja obtuvo 5,0 y la posibilidad de usar el sistema sin ayuda, 3,5.</p>
+      <p>EZBot se probó aparte con ocho preguntas. Al pedirle los gastos de la semana, listó todo el historial, porque no recibía la fecha actual. Cuando se le preguntó cuántos empleados hay, un dato que el sistema no guarda, dio información genérica.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Criterio</th><th>Cumple</th><th>Parcial</th><th>No cumple</th></tr></thead>
+        <tbody><tr><td>Precisión de los datos</td><td>5</td><td>2</td><td>1</td></tr><tr><td>Relevancia</td><td>6</td><td>1</td><td>1</td></tr><tr><td>Recomendaciones aplicables</td><td>3</td><td>4</td><td>1</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Límites y trabajo pendiente</h2>
+      <p>Con dos participantes, la encuesta no permite generalizar los resultados. El cuestionario se diseñó tomando como referencia la escala SUS, así que el puntaje no es comparable con el de otros sistemas. Quedaron pendientes la conexión con la DIAN, la pantalla para la cocina, la impresión de recibos y las alertas de inventario bajo.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Blazor WebAssembly</li><li>Node.js</li><li>Firebase Cloud Firestore</li><li>Llama 3.3 70B</li><li>Groq API</li><li>Jest</li><li>Netlify</li><li>Render</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#organizaciones">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

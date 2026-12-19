@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remote Fit | Trabajo de grado</title>
+  <meta name="description" content="Remote Fit es un prototipo para Android que propone comidas, rutinas de ejercicio y pausas activas a ingenieros de sistemas que trabajan de forma remota." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#comunidad">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Remote Fit</h1>
+        <p class="tagline">Remote Fit es un prototipo para Android que propone comidas, rutinas de ejercicio y pausas activas a ingenieros de sistemas que trabajan de forma remota.</p>
+        <p class="credito">Trabajo de grado de Juan Manuel Pérez Álvarez y Mauricio Rodríguez Ramírez, Universidad del Valle, sede Tuluá, 2024. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Prototipo de aplicación móvil como apoyo a la salud y el bienestar de los ingenieros de sistemas que trabajan de forma remota, egresados del programa de Ingeniería de Sistemas de la Universidad del Valle, Sede Tuluá</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Muchas horas frente a la pantalla</h2>
+      <p>El trabajo remoto alarga el tiempo frente al computador y favorece el sedentarismo, la mala postura y el estrés. Para conocer las necesidades de los egresados que trabajan así, se aplicó una encuesta de 22 preguntas a 32 personas.</p>
+      <p>Dieciséis estaban muy preocupadas por la fatiga visual y otras diez, preocupadas. Para 29 de las 32 era importante o muy importante recibir recordatorios sobre la postura y las pausas activas. La confianza en que una aplicación mejorara su salud fue menor: la mitad se declaró neutral.</p>
+    </section>
+    <section>
+      <h2>Del formulario al plan diario</h2>
+      <p>La persona crea una cuenta y llena un formulario con su complexión, peso, altura y hábitos de alimentación. Después llega al menú principal, desde donde usa estas funciones:</p>
+      <ul>
+        <li>Entrenos: una rutina de lunes a sábado para la casa o para el gimnasio, con un video de demostración por ejercicio.</li>
+        <li>Comidas: recetas para desayuno, almuerzo, media tarde y cena, con cantidades según el objetivo de definición, volumen o mantenimiento.</li>
+        <li>Pausas activas: recordatorios para estirarse y tomar agua.</li>
+        <li>Usuario: cambio de datos, objetivos y contraseña, y consulta de las insignias obtenidas.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c40-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c40-1.webp" width="325" height="680" loading="lazy" alt="Formulario inicial con campos de complexión física, peso y altura y una pregunta sobre consumo de proteínas"></a><figcaption>Formulario inicial, con datos personales y hábitos alimenticios. <span>Documento, p. 69.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c40-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c40-2.webp" width="326" height="397" loading="lazy" alt="Parte superior del menú principal con un recordatorio para tomar agua y el botón para comenzar el entrenamiento de hoy"></a><figcaption>Parte superior del menú principal, con un recordatorio y el entrenamiento del día. <span>Documento, p. 69.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c40-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c40-5.webp" width="324" height="681" loading="lazy" alt="Sección de comidas con opciones de desayuno, almuerzo, media tarde y cena"></a><figcaption>Sección de comidas, dividida por momentos del día. <span>Documento, p. 69.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c40-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c40-3.webp" width="369" height="780" loading="lazy" alt="Pantalla de configuración con las opciones editar, objetivos, insignias, contraseña y cerrar sesión"></a><figcaption>Configuración de la cuenta, los objetivos y las insignias. <span>Documento, p. 70.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c40-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c40-6.webp" width="642" height="264" loading="lazy" alt="Gráfico circular de 15 respuestas: 66,7 % muy satisfactoria y 33,3 % satisfactoria"></a><figcaption>Calificación de la experiencia con la aplicación, según 15 personas. <span>Documento, p. 79.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c40-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c40-4.webp" width="1165" height="876" loading="lazy" alt="Diagrama con los bloques Firebase, Model, ViewModel y View y sus conexiones"></a><figcaption>Arquitectura de la aplicación y su conexión con Firebase. <span>Documento, p. 63.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Cómo calcula las porciones y el tiempo</h2>
+      <p>La aplicación usa la ecuación de Harris-Benedict para estimar las calorías que el cuerpo gasta en reposo a partir del sexo, la edad, el peso y la altura. Ese valor se multiplica por un factor de actividad que va de 1,2 para una persona sedentaria a 1,9 para una muy activa. El resultado sirve de base para ajustar las porciones.</p>
+      <p>También calcula el índice de masa corporal y estima el porcentaje de grasa con las medidas de cuello, cintura y cadera. Para proyectar cuándo se llegaría al peso deseado, toma como referencia que un kilogramo de grasa equivale a unas 7700 kilocalorías.</p>
+    </section>
+    <section>
+      <h2>Cómo se construyó</h2>
+      <p>Los requisitos se escribieron en 21 historias de usuario y las primeras pantallas se diseñaron en Figma. La aplicación se programó en Kotlin con Jetpack Compose. Su arquitectura MVVM separa las pantallas, los datos y la lógica que los conecta. Firebase guarda la información y autentica a los usuarios.</p>
+    </section>
+    <section>
+      <h2>La prueba con quince personas</h2>
+      <p>El prototipo se distribuyó como archivo instalable. Lo evaluaron 15 egresados y estudiantes de último semestre que trabajaban de forma remota, con un cuestionario en línea de 10 preguntas. Trece tenían entre 18 y 24 años. Todas las respuestas de la tabla quedaron en los dos niveles más altos de la escala.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Pregunta</th><th>Nivel más alto</th><th>Segundo nivel</th></tr></thead>
+        <tbody><tr><td>Facilidad de navegación</td><td>5 personas</td><td>10 personas</td></tr><tr><td>Claridad de la guía de alimentación</td><td>13 personas</td><td>2 personas</td></tr><tr><td>Utilidad de los recordatorios</td><td>4 personas</td><td>11 personas</td></tr><tr><td>Variedad de rutinas suficiente</td><td>13 personas</td><td>2 personas</td></tr><tr><td>Ayuda a seguir el progreso físico</td><td>6 personas</td><td>9 personas</td></tr><tr><td>Recomendaría la aplicación</td><td>9 personas</td><td>6 personas</td></tr><tr><td>Experiencia general</td><td>10 personas</td><td>5 personas</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>La evaluación midió la opinión de un grupo pequeño y joven. El documento no reporta cambios de peso, actividad física o estrés después de usar la aplicación. Quedaron como trabajo futuro el seguimiento del sueño y del consumo de agua, los gráficos de evolución y unos recordatorios más configurables.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Kotlin</li><li>Jetpack Compose</li><li>Firebase</li><li>Android Studio</li><li>Figma</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#comunidad">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

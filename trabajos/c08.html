@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EnglishPlay: mundo Cueva | Trabajo de grado</title>
+  <meta name="description" content="Dos desafíos, el mundo Cueva y el módulo web para docentes de EnglishPlay, un videojuego para practicar los temas de la asignatura Lectura de Textos Académicos en Inglés I." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#videojuegos">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>EnglishPlay: mundo Cueva</h1>
+        <p class="tagline">Dos desafíos, el mundo Cueva y el módulo web para docentes de EnglishPlay, un videojuego para practicar los temas de la asignatura Lectura de Textos Académicos en Inglés I.</p>
+        <p class="credito">Trabajo de grado de Javier Simón Naranjo Herrera, Universidad del Valle, sede Tuluá, 2018. Dirigido por Carlos Andrés Delgado Saavedra. Codirección: Yuri Mercedes Bermúdez Mazuera.</p>
+        <p class="credito"><cite>Videojuego como estrategia de apoyo a la asignatura Lectura de Textos Académicos en Inglés I de la Universidad del Valle Sede Tuluá</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>El problema</h2>
+      <p>Entre 2012 y 2016 solo una tercera parte de los estudiantes de Ingeniería de Sistemas de la sede aprobó Lectura de Textos Académicos en Inglés I con 4,0 o más. Muchos veían la materia como algo difícil y tedioso. El trabajo buscó una forma de practicar jugando que también le permitiera al docente seguir el avance del grupo.</p>
+    </section>
+    <section>
+      <h2>Qué se construyó</h2>
+      <p>EnglishPlay tiene cuatro mundos desarrollados por un equipo de cuatro estudiantes. Este trabajo hizo el mundo Cueva, que trata las preposiciones y los conectores, y los desafíos Shooter y Enlazar. También diseñó la base de datos común y las pantallas de ingreso, registro, selección de mundos y niveles, y personalización del personaje.</p>
+      <p>La Cueva combina plataformas fijas, móviles y otras que caen, con lagos y pozos de lava debajo. En ella hay 60 enemigos de seis tipos. Para pasar al siguiente mundo, el jugador recoge cinco cajas, juega los ocho desafíos de EnglishPlay y responde las preguntas de un texto sobre preposiciones y conectores.</p>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c08-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c08-1.webp" width="881" height="501" loading="lazy" alt="Cueva con dos enemigos de piedra que llevan las palabras while e in case, y una frase incompleta abajo"></a><figcaption>Shooter: el jugador derrota al enemigo que lleva la palabra que completa la frase. <span>Documento, p. 57.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c08-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c08-2.webp" width="881" height="501" loading="lazy" alt="Cinco conectores a la izquierda y cinco frases con un espacio en blanco a la derecha"></a><figcaption>Enlazar: cada conector se une con la frase que completa. <span>Documento, p. 55.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c08-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c08-3.webp" width="881" height="383" loading="lazy" alt="Orilla de un lago con un pez enemigo, dos puntos de control rojos y una casa de desafío entre rocas"></a><figcaption>Punto de control y casa de desafío del mundo Cueva, vistos en el editor. <span>Documento, p. 63.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c08-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c08-4.webp" width="881" height="653" loading="lazy" alt="Dos gráficas circulares de aciertos por tema y dos de barras con promedios de los exámenes por mundo"></a><figcaption>Estadísticas de un grupo en el módulo docente. <span>Documento, p. 66.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c08-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c08-5.webp" width="881" height="619" loading="lazy" alt="Formulario con una frase en inglés, una respuesta correcta y nueve incorrectas"></a><figcaption>Pantalla donde el docente edita las preguntas de Shooter. <span>Documento, p. 68.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c08-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c08-6.webp" width="1245" height="522" loading="lazy" alt="Diagrama con navegador, capas de presentación, negocio y datos, y base de datos"></a><figcaption>Arquitectura en tres capas de la aplicación web. <span>Documento, p. 27.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Cómo se juegan los dos desafíos</h2>
+      <ul>
+        <li>Shooter: en la pantalla aparece una frase incompleta y cada enemigo lleva una palabra. El jugador derrota al que tiene la palabra correcta. Si se equivoca, se le suma un error, y en ambos casos pasa a la siguiente ronda.</li>
+        <li>Enlazar: se unen con el ratón las palabras de la columna izquierda con las frases incompletas de la derecha. El orden cambia al azar.</li>
+        <li>En los dos, los errores reducen la puntuación final y las monedas que se ganan.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Qué puede hacer el docente</h2>
+      <ul>
+        <li>Cargar la lista de clase en un archivo CSV, requisito para que los estudiantes puedan registrarse.</li>
+        <li>Ver gráficas de un grupo con sus resultados en los desafíos y en los exámenes inicial y final.</li>
+        <li>Consultar las estadísticas de un estudiante.</li>
+        <li>Cambiar las preguntas de los desafíos. Como están guardadas en el servidor, el juego las toma sin necesidad de instalar otra versión.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Cómo se evaluó</h2>
+      <p>Catorce estudiantes de primer semestre jugaron la Cueva en una sala de sistemas y respondieron un cuestionario de 20 preguntas. También se observó cómo jugaban, y un compañero del equipo revisó el nivel con criterios de jugabilidad. La media general fue de 4,00 sobre 5.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Faceta de la jugabilidad</th><th>Media (1 a 5)</th></tr></thead>
+        <tbody><tr><td>Intrínseca (reglas y objetivos)</td><td>4,02</td></tr><tr><td>Mecánica (calidad del software)</td><td>3,86</td></tr><tr><td>Interactiva (controles e interfaz)</td><td>4,12</td></tr><tr><td>Artística (gráficos y sonido)</td><td>3,65</td></tr><tr><td>Personal (percepción del jugador)</td><td>4,35</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Hallazgos y límites</h2>
+      <p>Todos los participantes terminaron el nivel, aunque consultaron poco el libro con la teoría. Algunas plataformas difíciles de alcanzar causaron frustración y hubo quejas por la distancia entre los puntos de control. Después de la prueba se agregaron puntos de control y se acercaron las plataformas.</p>
+      <p>El módulo docente obtuvo 87,5 de 100 en la escala de usabilidad SUS, pero lo calificó una sola persona, un compañero del equipo. Por el alcance del proyecto y la disponibilidad de los docentes del área, no se probó con ellos. El documento tampoco informa si los 14 estudiantes mejoraron su inglés después de jugar.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Unity</li><li>C#</li><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Charts</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#videojuegos">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

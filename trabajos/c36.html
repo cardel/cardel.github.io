@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aplicación móvil para un restaurante | Trabajo de grado</title>
+  <meta name="description" content="Aplicación para Android con la que los clientes piden domicilios a un restaurante de Bugalagrande y los empleados reciben los pedidos con la ruta de entrega en un mapa." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#organizaciones">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Aplicación móvil para un restaurante</h1>
+        <p class="tagline">Aplicación para Android con la que los clientes piden domicilios a un restaurante de Bugalagrande y los empleados reciben los pedidos con la ruta de entrega en un mapa.</p>
+        <p class="credito">Trabajo de grado de Juan Pablo Parra Rivillas, Universidad del Valle, sede Tuluá, 2024. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Prototipo de aplicación móvil para la gestión de los domicilios del restaurante Santa Clara Gourmet del municipio de Bugalagrande</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Pedidos anotados en Excel y en papel</h2>
+      <p>El restaurante recibía pedidos por WhatsApp, teléfono fijo y celular, y los anotaba en una hoja de Excel. Con muchos clientes se pasaba a comandas de papel y se perdía el orden de la cola. Rappi, iFood y Uber Eats no tenían cobertura en el municipio.</p>
+    </section>
+    <section>
+      <h2>Qué puede hacer cada usuario</h2>
+      <p>Los requisitos salieron de entrevistas con la gerente y con la encargada de otro restaurante que ya usaba un programa de pedidos. La aplicación, llamada Blitz en sus pantallas, separa las funciones en tres roles.</p>
+      <ul>
+        <li>Cliente: se registra, busca platos en el menú, arma el carrito, agrega observaciones y sigue sus pedidos. Puede cancelar un pedido mientras ningún empleado lo haya tomado.</li>
+        <li>Empleado: ve los pedidos activos, los toma, consulta la ruta y los marca como entregados.</li>
+        <li>Administrador: hace lo mismo que los demás, edita el menú y registra a los empleados.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c36-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c36-1.webp" width="333" height="715" loading="lazy" alt="Pantalla de menú con categorías, buscador, tarjetas de bebidas con precio y barra de navegación inferior"></a><figcaption>Menú de la aplicación después de iniciar sesión. <span>Documento, p. 42.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c36-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c36-2.webp" width="1269" height="1421" loading="lazy" alt="Diagrama con las acciones de administrador, empleado y cliente, desde el inicio de sesión hasta la creación y entrega de pedidos"></a><figcaption>Acciones disponibles para cada rol, con los caminos de éxito en verde y los de error en rojo. <span>Documento, p. 34.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c36-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c36-3.webp" width="893" height="854" loading="lazy" alt="Diagrama de flujo en el que la petición pasa por la validación del token y del contenido antes de recibir respuesta"></a><figcaption>Revisión que hace el servidor en cada petición. <span>Documento, p. 35.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c36-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c36-4.webp" width="1193" height="431" loading="lazy" alt="Gráfica de barras con 18 respuestas: 10 muy fácil, 4 fácil, 3 normal, 1 difícil y 0 muy difícil"></a><figcaption>Facilidad para agregar platos al carrito, según 18 clientes. <span>Documento, p. 48.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c36-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c36-5.webp" width="1091" height="432" loading="lazy" alt="Gráfica de barras con 18 respuestas: 9 muy satisfechos, 8 satisfechos, 1 neutral y ninguno insatisfecho"></a><figcaption>Satisfacción general de los 18 clientes encuestados. <span>Documento, p. 51.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c36-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c36-6.webp" width="1300" height="345" loading="lazy" alt="Gráfica de líneas del tiempo de respuesta durante un minuto, con la tasa de error en cero"></a><figcaption>Tiempo de respuesta del servidor durante la prueba de carga con 25 usuarios simulados. <span>Documento, p. 38.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Del pedido a la ruta de entrega</h2>
+      <p>Al crear el pedido, la aplicación lee las coordenadas del teléfono del cliente y le pide a un servicio de Google la dirección que les corresponde. Ambos datos quedan guardados con la orden. Cuando el empleado abre el pedido, la aplicación toma la ubicación de su teléfono, solicita a Google la ruta entre los dos puntos y la dibuja en el mapa.</p>
+      <p>La interfaz se programó en Flutter y se comunica con un servidor en Node.js, que guarda la información en Firebase. El servidor cifra los datos de los usuarios y revisa en cada petición un token que indica el rol de quien la hace.</p>
+    </section>
+    <section>
+      <h2>Pruebas en el servidor, en el restaurante y con clientes</h2>
+      <p>La prueba de carga simuló 25 usuarios durante un minuto. El servidor atendió 849 peticiones sin errores, con una respuesta promedio de 692 ms.</p>
+      <p>La prueba piloto se hizo dos domingos de marzo de 2024, el día de más afluencia. La aplicación se instaló en la cocina, en la parrilla y en el teléfono del mesero para manejar pedidos a la mesa. Según la observación del autor, no hubo fallas y un solo mesero pudo atender los pedidos.</p>
+      <p>Después, 18 clientes habituales, de entre 25 y 30 años, instalaron la aplicación y respondieron una encuesta.</p>
+    </section>
+    <section>
+      <h2>Respuestas de los 18 clientes</h2>
+      <p>La búsqueda de platos recibió cuatro respuestas negativas, el número más alto entre las preguntas de sí o no. En los comentarios se pidió ver en qué etapa va el pedido y se reportó un error al cancelar. El documento dice que se aplicaron las sugerencias que cabían en el alcance, sin indicar cuáles.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Aspecto evaluado</th><th>Respuestas favorables</th></tr></thead>
+        <tbody><tr><td>Registro fácil o muy fácil</td><td>15 de 18</td></tr><tr><td>Navegación intuitiva</td><td>16 de 18</td></tr><tr><td>Búsqueda de platos efectiva</td><td>14 de 18</td></tr><tr><td>Agregar platos al carrito, fácil o muy fácil</td><td>14 de 18</td></tr><tr><td>Información clara de los pedidos activos</td><td>18 de 18</td></tr><tr><td>Satisfacción general de 4 o 5 sobre 5</td><td>17 de 18</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Límites del prototipo</h2>
+      <p>La aplicación se instalaba desde un archivo APK que se distribuyó con un enlace de Google Drive. La encuesta fue pequeña y se aplicó a clientes escogidos. El piloto con el personal probó pedidos a la mesa, y el documento no informa tiempos de entrega a domicilio. Quedaron como trabajo futuro el pago electrónico, la facturación electrónica y los reportes de ventas.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Flutter</li><li>Dart</li><li>Bloc</li><li>Node.js</li><li>Express</li><li>Firebase Cloud Firestore</li><li>Google Geolocation</li><li>JSON Web Token</li><li>Docker</li><li>Fly.io</li><li>Swagger</li><li>Postman</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#organizaciones">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

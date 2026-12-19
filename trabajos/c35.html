@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pepe, chatbot de la biblioteca | Trabajo de grado</title>
+  <meta name="description" content="Pepe es un chatbot web que sugiere libros de la biblioteca de la Universidad del Valle a sus estudiantes, a partir de una conversación guiada, de un mensaje escrito o de otro libro." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#recomendacion">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Pepe, chatbot de la biblioteca</h1>
+        <p class="tagline">Pepe es un chatbot web que sugiere libros de la biblioteca de la Universidad del Valle a sus estudiantes, a partir de una conversación guiada, de un mensaje escrito o de otro libro.</p>
+        <p class="credito">Trabajo de grado de Juan Camilo Rivera Soto, Universidad del Valle, sede Tuluá, 2023. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Prototipo de chatbot recomendador de libros de la biblioteca de la Universidad del Valle basado en técnicas de procesamiento de lenguaje natural</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Escoger entre demasiados libros</h2>
+      <p>En la encuesta nacional de lectura de 2017, solo al 33 % de los participantes le gustaba leer. El trabajo señala otra dificultad: quien busca un libro se confunde ante tanto material. Pepe se construyó para orientar esa búsqueda dentro del catálogo de la universidad.</p>
+    </section>
+    <section>
+      <h2>De dónde salieron los libros</h2>
+      <p>Los datos se tomaron de la página pública del catálogo, con una consulta automatizada en Python y Selenium. El programa buscó 71 géneros y subgéneros, con un máximo de 400 resultados por consulta, y descargó 23.217 registros. Tras quitar los repetidos y conservar un 70 % de libros con resumen, la base quedó en 10.000 libros.</p>
+      <p>De cada libro se tomaron los géneros y las palabras clave del resumen. La biblioteca SpaCy redujo esas palabras a su forma base y descartó las que no aportan información. El resultado es un texto corto que describe el libro.</p>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c35-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c35-1.webp" width="947" height="1176" loading="lazy" alt="Ventana de chat con varios títulos de arquitectura y arte, cada uno con los botones Encuéntralo aquí y Recomiéndame más de esto"></a><figcaption>Lista de libros sugeridos, con acceso al catálogo y a títulos parecidos. <span>Documento, p. 46.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c35-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c35-2.webp" width="1300" height="1046" loading="lazy" alt="Cinco pantallas del chat en las que se eligen Informacional, Medicina y salud y Salud mental, seguidas de los libros sugeridos"></a><figcaption>Conversación guiada hasta llegar a libros de salud mental. <span>Documento, p. 55.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c35-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c35-5.webp" width="1300" height="505" loading="lazy" alt="Tres pantallas del chat con la petición de arquitectura moderna y los títulos que responde Pepe"></a><figcaption>Recomendación a partir de un mensaje escrito por el usuario. <span>Documento, p. 57.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c35-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c35-3.webp" width="1300" height="1053" loading="lazy" alt="Cinco pantallas del chat en las que se piden más libros parecidos a uno de humor"></a><figcaption>Uso del botón que busca libros parecidos a uno ya sugerido. <span>Documento, p. 56.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c35-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c35-4.webp" width="809" height="1336" loading="lazy" alt="Diagrama de flujo que busca un género, selecciona los resultados de cada página, los descarga y repite con el siguiente género"></a><figcaption>Pasos del programa que recopiló los libros del catálogo. <span>Documento, p. 23.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Tres formas de pedir una recomendación</h2>
+      <ul>
+        <li>Conversación guiada: Pepe ofrece géneros y, según lo elegido, muestra otros más específicos.</li>
+        <li>Mensaje escrito: el estudiante pide un tema con sus palabras, por ejemplo arquitectura moderna.</li>
+        <li>A partir de otro libro: cada libro sugerido tiene un botón para buscar otros parecidos.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Cómo elige los cinco libros</h2>
+      <p>Word2Vec convierte cada palabra en un vector de 300 números. El promedio de los vectores de un texto representa el libro completo, y la petición del estudiante se trata igual. El sistema compara ambos con la similitud coseno y devuelve los cinco libros más cercanos, con su enlace al catálogo. Cuando se parte de un libro, se usa la descripción de ese libro.</p>
+      <p>También se consideró ponderar las palabras con TF-IDF. Se prefirió el promedio simple porque requiere menos cálculos y responde en menos tiempo.</p>
+    </section>
+    <section>
+      <h2>La prueba con 11 estudiantes</h2>
+      <p>Once estudiantes de la universidad, de áreas como electrónica, trabajo social y contabilidad, usaron el chatbot en su casa con acompañamiento y luego respondieron una encuesta.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Aspecto</th><th>Promedio</th></tr></thead>
+        <tbody><tr><td>Usabilidad, escala SUS</td><td>92 de 100</td></tr><tr><td>Recomendaciones</td><td>4,42 de 5</td></tr><tr><td>Aspecto visual</td><td>4,54 de 5</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Cambios y límites</h2>
+      <p>Un participante notó que Pepe entendía deporte, pero no deportes, y se corrigió el tratamiento de los mensajes. También se numeraron las sugerencias y se añadió la orden reiniciar. Algunas recomendaciones se consideraron poco precisas.</p>
+      <p>La base cubre una parte del catálogo. La versión publicada para las pruebas usaba un modelo liviano de SpaCy, que puede no reconocer ciertas palabras. Como trabajo futuro se propuso ampliar la base, mejorar el alojamiento y hacer que el chatbot aprenda de sus conversaciones.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Python</li><li>Flask</li><li>SpaCy</li><li>Gensim</li><li>Pandas</li><li>Selenium</li><li>React</li><li>Azure</li><li>Netlify</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#recomendacion">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

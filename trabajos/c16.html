@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compañero con IA en un shooter | Trabajo de grado</title>
+  <meta name="description" content="Dos algoritmos de aprendizaje, NEAT y SARSA λ, se adaptaron a un personaje que debía ayudar al jugador en un videojuego de disparos hecho en Unity. Los personajes entrenados no llegaron a mostrar comportamientos colaborativos." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#videojuegos">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Compañero con IA en un shooter</h1>
+        <p class="tagline">Dos algoritmos de aprendizaje, NEAT y SARSA λ, se adaptaron a un personaje que debía ayudar al jugador en un videojuego de disparos hecho en Unity. Los personajes entrenados no llegaron a mostrar comportamientos colaborativos.</p>
+        <p class="credito">Trabajo de grado de Michael Stivens Palacios Gaviria y Luis Alberto Romero Castro, Universidad del Valle, sede Tuluá, 2021. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Implementación de un agente inteligente colaborativo usando técnicas de inteligencia artificial en un videojuego shooter</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>El problema: personajes que solo saben enfrentarse</h2>
+      <p>En los videojuegos de disparos, los personajes que maneja el computador suelen programarse para enfrentarse al jugador. El trabajo exploró otro uso: un personaje que coopera con él.</p>
+    </section>
+    <section>
+      <h2>El juego y lo que percibe el personaje</h2>
+      <p>Se partió de Survival Shooter, un juego que Unity Technologies publica como tutorial. El jugador sobrevive en una arena a oleadas de zombis de tres tipos, que aparecen cada 3 segundos. Los autores cambiaron la perspectiva de la cámara y agregaron el personaje acompañante.</p>
+      <p>El personaje explora su entorno con una grilla de esferas que detectan colisiones mediante el motor de física de Unity. Así distingue el terreno caminable, los obstáculos, los peligros, al jugador y a sí mismo. Con esa información, una red neuronal escoge una de ocho acciones: moverse en cuatro direcciones, girar 45 grados a izquierda o derecha, disparar o curar.</p>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c16-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c16-1.webp" width="1225" height="684" loading="lazy" alt="Habitación oscura vista a ras del suelo, con criaturas de juguete, un puntaje en cero y una barra de vida"></a><figcaption>Survival Shooter con la nueva perspectiva de cámara. <span>Documento, p. 14.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c16-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c16-2.webp" width="910" height="543" loading="lazy" alt="Diagrama de bloques: los sensores entregan el estado, el cerebro con la red neuronal lo procesa y sale una acción"></a><figcaption>Estructura del personaje dentro de Unity. <span>Documento, p. 16.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c16-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c16-3.webp" width="903" height="480" loading="lazy" alt="Vista desde arriba con un abanico de rayos azules que sale del personaje y dos personajes a los lados"></a><figcaption>Los tres sensores de SARSA λ, que cubren 120 grados al frente. <span>Documento, p. 23.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c16-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c16-4.webp" width="648" height="642" loading="lazy" alt="Cuadrícula gris vista desde arriba, con bloques negros repartidos y celdas rojas, verdes y azules"></a><figcaption>Mapa combinado, el tercer ambiente de entrenamiento. <span>Documento, p. 28.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c16-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c16-5.webp" width="1008" height="323" loading="lazy" alt="Dos gráficas casi planas: puntaje máximo y puntaje promedio por generación, con el eje hasta 5000"></a><figcaption>NEAT en el entrenamiento largo: puntaje máximo a la izquierda y promedio a la derecha. <span>Documento, p. 30.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c16-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c16-6.webp" width="1119" height="664" loading="lazy" alt="Gráfica por escalones del valor Q durante 1200 iteraciones, entre 0,039 y 0,040"></a><figcaption>SARSA λ: valor Q promedio de los controladores de navegación y combate durante 1200 iteraciones. <span>Documento, p. 31.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Cómo aprende: NEAT y SARSA λ</h2>
+      <p>NEAT es un algoritmo genético. Mantiene una población de redes neuronales, 100 en este caso, y en cada generación las cruza y las muta. Las mutaciones cambian los pesos y las conexiones entre nodos. Cada red recibe un puntaje según lo que hace en la partida, y las muy distintas se separan en otra especie.</p>
+      <p>SARSA λ aprende por refuerzo. El personaje observa el estado, elige una acción, recibe una recompensa y corrige el valor que le asignaba a esa acción en ese estado. Además de la grilla usa tres sensores, llamados ojos, que cubren 120 grados al frente. Se planearon tres controladores: navegación, combate y cooperación.</p>
+      <p>Las recompensas de los dos algoritmos fueron parecidas:</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Acción</th><th>NEAT</th><th>SARSA λ</th></tr></thead>
+        <tbody><tr><td>Moverse o girar</td><td>0,002</td><td>0,002</td></tr><tr><td>Chocar</td><td>-0,002</td><td>-0,002</td></tr><tr><td>Acertar un disparo</td><td>1</td><td>1</td></tr><tr><td>Fallar un disparo</td><td>-0,2</td><td>-0,5</td></tr><tr><td>Eliminar un enemigo</td><td>2</td><td>3</td></tr><tr><td>Curar</td><td>5</td><td>5 (al jugador)</td></tr><tr><td>Recoger un ítem</td><td>No aplica</td><td>1</td></tr><tr><td>Seguir vivo</td><td>1 por segundo</td><td>No aplica</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Tres mapas de entrenamiento</h2>
+      <p>Al terminar, las conexiones de la red y sus pesos se guardaban en un archivo CSV para usarlos después en el juego.</p>
+      <ul>
+        <li>Arena: casi sin obstáculos y con muchos enemigos, para entrenar el combate.</li>
+        <li>Laberinto: con obstáculos fijos, ítems ocasionales y pocos enemigos o ninguno, para entrenar el movimiento.</li>
+        <li>Combinado: con enemigos, obstáculos e ítems, para que el personaje decidiera qué hacer en cada momento.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Qué resultó</h2>
+      <p>Con NEAT el puntaje mejoró con las generaciones, pero el avance se frenó al pasar la número mil y hubo periodos largos de estancamiento. El personaje entrenado no cumplió los objetivos esperados.</p>
+      <p>Con SARSA λ funcionaron los controladores de navegación y combate, tras un entrenamiento que los autores describen como limitado, de hasta 1200 iteraciones. El controlador cooperativo no se pudo implementar porque faltó una medida imparcial para recompensar la cooperación.</p>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>Ninguno de los dos personajes colaboró con el jugador. Tampoco hubo datos suficientes para comparar los algoritmos entre sí. Los autores propusieron probar otras configuraciones o algoritmos distintos.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Unity</li><li>C#</li><li>NEAT</li><li>SARSA λ</li></ul>
+      <p class="enlaces"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C16-ProyectoDeGradoIAShooter" target="_blank" rel="noopener">Código: Repo</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#videojuegos">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

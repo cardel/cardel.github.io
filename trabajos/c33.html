@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relaciones en periodismo de datos | Trabajo de grado</title>
+  <meta name="description" content="Proceso que convierte una base de noticias colombianas en datos de entrenamiento y primer modelo que detecta qué relación hay entre dos personas u organizaciones. Se pensó como apoyo a la investigación periodística." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#organizaciones">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Relaciones en periodismo de datos</h1>
+        <p class="tagline">Proceso que convierte una base de noticias colombianas en datos de entrenamiento y primer modelo que detecta qué relación hay entre dos personas u organizaciones. Se pensó como apoyo a la investigación periodística.</p>
+        <p class="credito">Trabajo de grado de Diego Fernando Sánchez Correa, Universidad del Valle, sede Tuluá, 2022. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Implementación de un modelo baseline para la extracción de relaciones en el ámbito del periodismo de datos</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>El problema</h2>
+      <p>Quien investiga una noticia tiene que leer muchos textos para saber quién se relaciona con quién. La empresa colombiana Datasketch quería automatizar parte de esa tarea y tenía una base llamada WhoIs, hecha a mano. Cada registro une dos personas u organizaciones, la relación entre ellas y enlaces a noticias que la respaldan.</p>
+      <p>La base no incluía el texto de las noticias y no se sabía si servía para entrenar un modelo. El trabajo construyó una primera versión, o modelo baseline, para averiguarlo.</p>
+    </section>
+    <section>
+      <h2>De la base a los datos de entrenamiento</h2>
+      <p>Se programó una cadena de ocho tareas con Luigi, una herramienta que ejecuta cada paso en el orden de sus dependencias:</p>
+      <ul>
+        <li>WhoIsToCSV y SheetToCSV convierten cada hoja de la base en un archivo CSV.</li>
+        <li>ScrapeURLs visita los enlaces y guarda el texto de cada noticia.</li>
+        <li>SplitSentences divide los textos en oraciones con spaCy.</li>
+        <li>ExtractEntities marca personas, organizaciones y lugares con un modelo ya entrenado.</li>
+        <li>AddEntities agrega las dos entidades del registro y su relación.</li>
+        <li>ExpandData conserva solo las noticias donde aparecen ambas entidades.</li>
+        <li>AddRelationship asigna la relación a las oraciones que mencionan a las dos y descarta las demás.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c33-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c33-1.webp" width="1300" height="644" loading="lazy" alt="Diagrama de ocho cajas conectadas con flechas, desde WhoIsToCSV hasta AddRelationship"></a><figcaption>Las ocho tareas que preparan los datos. <span>Documento, p. 25.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c33-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c33-2.webp" width="1300" height="815" loading="lazy" alt="Diagrama de flujo que va del clonado del modelo a su configuración, dos entrenamientos, la evaluación y los resultados"></a><figcaption>Pasos para entrenar y evaluar las dos variantes del modelo. <span>Documento, p. 32.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c33-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c33-3.webp" width="1232" height="967" loading="lazy" alt="Carpeta con el archivo datos.xlsx marcado en verde y seis archivos CSV marcados en rojo"></a><figcaption>Archivos CSV, en rojo, que se generan a partir de la base WhoIs, en verde. <span>Documento, p. 26.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c33-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c33-4.webp" width="638" height="248" loading="lazy" alt="Consola con una tabla de pérdida, precisión, exhaustividad y F1 en las primeras iteraciones, con casi todas las métricas en cero"></a><figcaption>Registro de las primeras iteraciones del entrenamiento con transformers. <span>Documento, p. 34.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Entrenamiento del modelo</h2>
+      <p>Los datos se dividieron en 80 % para entrenar, 10 % para ajustar y 10 % para probar. Se usó una plantilla de spaCy, adaptada al español, con dos variantes: una basada en tok2vec y otra en transformers, que parte de RoBERTa. El entrenamiento se hizo en un computador portátil.</p>
+      <p>Para cada par de entidades, el modelo entrega un puntaje entre 0 y 1 para cada uno de los 39 tipos de relación, como acusar, ser socio o ser familiar.</p>
+    </section>
+    <section>
+      <h2>Resultados</h2>
+      <p>De 8.928 noticias, 1.121 sirvieron para entrenar y de ellas salieron 623 oraciones útiles. Con tan pocos datos, las métricas fueron muy bajas: precisión de 0,0116, exhaustividad de 0,08 y F1 de 0,0203, en una escala de 0 a 1.</p>
+      <p>También se revisaron a mano cinco textos del conjunto de prueba. El autor consideró adecuada la relación que destacó en los textos 1, 3, 4 y 5. En el segundo señaló más ruido y valoró como acertadas RIVALS e INVESTIGATE. En el quinto destacó CLOSE como la de mayor puntaje, pero la tabla muestra un puntaje mayor para otra relación, FINE, con 0,82.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Texto</th><th>Relación destacada</th><th>Puntaje</th></tr></thead>
+        <tbody><tr><td>1</td><td>ACCUSE (acusa)</td><td>0,91</td></tr><tr><td>2</td><td>INVESTIGATE (investiga)</td><td>0,98</td></tr><tr><td>3</td><td>PARTNER (socio)</td><td>0,83</td></tr><tr><td>4</td><td>BUSINESS ALLIES (aliados de negocios)</td><td>0,93</td></tr><tr><td>5</td><td>CLOSE (cercano)</td><td>0,78</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Límites y trabajo futuro</h2>
+      <p>El proceso busca nombres explícitos. Si una noticia dice &quot;el primo de&quot; alguien en lugar del nombre, la relación se pierde. Además, varias relaciones se parecen entre sí, como las familiares, y unas aparecen mucho más que otras.</p>
+      <p>Se concluyó que WhoIs se puede usar para entrenar, pero necesita más datos y de mejor calidad. El autor propuso ampliarla con fuentes como Wikidata, agrupar las relaciones familiares y probar un modelo más específico. El resultado es una primera versión y sus respuestas se deben verificar antes de usarlas en una investigación.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Python</li><li>spaCy</li><li>RoBERTa</li><li>Luigi</li><li>Hugging Face</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#organizaciones">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

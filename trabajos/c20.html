@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Videojuego para aprender a programar | Trabajo de grado</title>
+  <meta name="description" content="Juego de plataformas en dos dimensiones para repasar vectores y matrices, recursión e interfaz gráfica. Se hizo para estudiantes de Ingeniería de Sistemas de la Universidad del Valle, sede Tuluá." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#videojuegos">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Videojuego para aprender a programar</h1>
+        <p class="tagline">Juego de plataformas en dos dimensiones para repasar vectores y matrices, recursión e interfaz gráfica. Se hizo para estudiantes de Ingeniería de Sistemas de la Universidad del Valle, sede Tuluá.</p>
+        <p class="credito">Trabajo de grado de Cristian Ávila Rodas, Universidad del Valle, sede Tuluá, 2024. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Prototipo de videojuego para el apoyo del aprendizaje en la asignatura Fundamentos de Programación Imperativa</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>El problema: un primer curso difícil</h2>
+      <p>Fundamentos de Programación era una de las asignaturas con más casos de bajo rendimiento del programa en el segundo semestre de 2018, con 12 estudiantes. Fundamentos de Programación Imperativa la reemplazó.</p>
+      <p>Para escoger los temas se encuestó a 41 estudiantes de la sede. Como difíciles o muy difíciles señalaron sobre todo la interfaz gráfica (18 votos), los arreglos y matrices (15) y la recursividad (15).</p>
+    </section>
+    <section>
+      <h2>La historia y los tres niveles</h2>
+      <p>Un virus corrompió el código de Binaryandia, un mundo virtual, y convirtió los programas en enemigos. Programo, el personaje del jugador, recorre tres mapas para restaurar la paz.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Nivel</th><th>Tema</th><th>Retos gráficos</th></tr></thead>
+        <tbody><tr><td>1</td><td>Vectores y matrices</td><td>Arrastrar objetos a la caja de su color y ubicar una manzana en una matriz</td></tr><tr><td>2</td><td>Recursión</td><td>Elegir la imagen que representa el flujo normal de una función recursiva</td></tr><tr><td>3</td><td>Interfaz gráfica</td><td>Elegir la imagen que representa una rejilla y la que representa una etiqueta</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c20-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c20-1.webp" width="1300" height="335" loading="lazy" alt="A la izquierda, el personaje entre un cartel de ayuda y un trofeo. A la derecha, un acertijo sobre libros con tres opciones"></a><figcaption>El cartel da la ayuda y el trofeo abre el acertijo, aquí uno sobre matrices. <span>Documento, p. 46.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c20-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c20-2.webp" width="1300" height="342" loading="lazy" alt="A la izquierda, cuatro cajas de colores con objetos debajo. A la derecha, una cuadrícula con una manzana por ubicar"></a><figcaption>Retos gráficos del nivel 1: posiciones en un vector y en una matriz. <span>Documento, p. 47.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c20-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c20-3.webp" width="1300" height="422" loading="lazy" alt="A la izquierda, el personaje frente a un monstruo morado. A la derecha, una pregunta sobre qué es una interfaz gráfica"></a><figcaption>Jefe final del nivel 3 y una pregunta de su cuestionario. <span>Documento, p. 56.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c20-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c20-4.webp" width="1300" height="432" loading="lazy" alt="Barras con el promedio de cada una de las 18 preguntas, entre 3,13 y 4,70"></a><figcaption>Promedio por pregunta en la evaluación de usabilidad con 30 estudiantes, en escala de 1 a 5. <span>Documento, p. 61.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c20-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c20-5.webp" width="922" height="412" loading="lazy" alt="Barras con cerca de tres respuestas correctas y menos de media incorrecta en los niveles 1 y 2"></a><figcaption>Promedio de respuestas correctas e incorrectas en los cuestionarios de los niveles 1 y 2. <span>Documento, p. 62.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c20-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c20-6.webp" width="897" height="425" loading="lazy" alt="Barras del nivel 3, con tres correctas y ninguna incorrecta, y del cuestionario final, con algo más de tres correctas y una incorrecta"></a><figcaption>Promedio de respuestas correctas e incorrectas en el nivel 3 y en el cuestionario final. <span>Documento, p. 62.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Cómo se juega</h2>
+      <p>Programo avanza con D, retrocede con A y salta con la barra espaciadora. Pierde una vida si toca pinchos, fuego o enemigos. En el camino hay trampolines y, desde el segundo nivel, plataformas móviles.</p>
+      <p>Un cartel muestra una ayuda sobre el tema. Más adelante, un trofeo abre un acertijo con tres opciones. Si el jugador acierta, sigue. Si falla, vuelve a una posición anterior y el trofeo le presenta otro acertijo al azar.</p>
+      <p>Los acertijos usan situaciones cotidianas en lugar de código. Para explicar el caso base de la recursión, por ejemplo, se pregunta para qué sirve un semáforo. Ese enfoque se tomó del método semántico, centrado en las ideas de la programación.</p>
+      <p>Cada nivel termina con un jefe final, que se vence en un cuestionario: tres respuestas correctas lo derrotan y tres incorrectas obligan a repetirlo. Luego aparecen los aciertos y fallos. El tercer nivel agrega un cuestionario sobre todos los temas.</p>
+    </section>
+    <section>
+      <h2>Cómo está hecho</h2>
+      <p>El juego se desarrolló en Unity con scripts en C# y se exportó como ejecutable para Windows. Las preguntas están en una base de datos SQLite, con una tabla por tema, y los resultados de los cuestionarios se envían a una hoja de Google Sheets.</p>
+    </section>
+    <section>
+      <h2>Qué opinaron 30 estudiantes</h2>
+      <p>En una sola sesión, 30 estudiantes completaron el juego y calificaron su usabilidad con 18 preguntas, de 1 a 5. Nueve promediaron 4 o más, el rango que el trabajo llama favorable. Las otras nueve quedaron entre 3,13 y 3,97, en el rango regular.</p>
+      <p>El promedio más alto fue para los indicadores de puntuación (4,70) y el más bajo para la ayuda durante el juego (3,13). En los cuestionarios, la mayoría completó las tres respuestas correctas con pocos fallos.</p>
+      <p>Los comentarios criticaron los saltos a ciegas y la falta de orientación en algunas partes. Después se agregaron plataformas visibles y se habilitaron las flechas del teclado.</p>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>Por el tiempo disponible, ocho meses, la evaluación se limitó a una encuesta de uso al final. Quedaron pendientes los demás temas del curso, más retos, versiones para otras plataformas y la protección de las contraseñas, que se veían al escribirlas.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Unity</li><li>C#</li><li>SQLite</li><li>Google Sheets</li></ul>
+      <p class="enlaces"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C20-videojuego-fpi" target="_blank" rel="noopener">Código: Repo</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#videojuegos">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

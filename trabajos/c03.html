@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análisis fractal de redes complejas | Trabajo de grado</title>
+  <meta name="description" content="Estudio sobre cómo medir la dimensión fractal de redes cuyas conexiones tienen dirección y peso, y cómo se relaciona esa medida con la estructura de la red." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#ingenieria">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Análisis fractal de redes complejas</h1>
+        <p class="tagline">Estudio sobre cómo medir la dimensión fractal de redes cuyas conexiones tienen dirección y peso, y cómo se relaciona esa medida con la estructura de la red.</p>
+        <p class="credito">Trabajo de grado de Diego Fernando Villegas Osorio, Universidad del Valle, sede Tuluá, 2018. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Análisis fractal de redes complejas dirigidas y ponderadas con respecto a su tipo y propiedades estructurales</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Estado del documento</h2>
+      <p>De este trabajo solo se conserva un borrador, con el planteamiento, los objetivos y el marco de referencia. No incluye la implementación ni los resultados, por lo que esta página describe lo que se propuso hacer.</p>
+    </section>
+    <section>
+      <h2>El problema</h2>
+      <p>Una red compleja es un conjunto de muchos nodos conectados entre sí, como las computadoras de internet o las personas que se llaman por teléfono. La dimensión fractal es un índice que ayuda a saber si la estructura de la red se repite a distintas escalas. En las redes se calcula a partir de la distancia más corta entre pares de nodos.</p>
+      <p>En la literatura revisada, la medida se calculaba sin tener en cuenta la dirección ni el peso de las conexiones. En una red de llamadas, por ejemplo, la dirección indica quién llama a quién. El trabajo se preguntó qué relación hay entre la fractalidad de las redes dirigidas y ponderadas y sus demás propiedades estructurales.</p>
+    </section>
+    <section>
+      <h2>Qué se propuso</h2>
+      <ul>
+        <li>Revisar la literatura sobre la medición de la fractalidad y las propiedades de estas redes.</li>
+        <li>Adaptar a redes con dirección y peso los algoritmos que se usan en redes sin ellos.</li>
+        <li>Programar una implementación de apoyo para las pruebas, sin interfaz para usuario final y con desarrollo orientado a pruebas.</li>
+        <li>Comparar la medida de cada red con la de la misma red sin dirección ni pesos.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Un antecedente: cubrir la red con cajas</h2>
+      <p>Uno de los métodos revisados es el de cubrimiento por cajas (box-covering), que cubre la red con cajas de un tamaño dado. Un artículo citado en el borrador lo extendió a redes ponderadas. En esa versión, el tamaño de la caja no empieza en uno ni aumenta de uno en uno, porque se obtiene al sumar distancias entre nodos.</p>
+    </section>
+    <section>
+      <h2>Alcance previsto</h2>
+      <p>El estudio se limitó a redes simples, sin aristas múltiples ni ciclos, de máximo 2.000 nodos. Se planeó trabajar con redes de tres tipos: libres de escala, de mundo pequeño y aleatorias. La dimensión fractal se compararía con cuatro propiedades:</p>
+      <ul>
+        <li>La distribución de grado, que describe cuántas conexiones tienen los nodos.</li>
+        <li>El coeficiente de agrupamiento, que mide qué tan conectados están entre sí los vecinos de un nodo.</li>
+        <li>El grado de vecindad.</li>
+        <li>El promedio de los caminos más cortos entre pares de nodos.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Redes complejas</li><li>Geometría fractal</li><li>Desarrollo orientado a pruebas</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#ingenieria">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

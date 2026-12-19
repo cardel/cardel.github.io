@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Búsqueda de perros perdidos | Trabajo de grado</title>
+  <meta name="description" content="Prototipo de aplicación Android para Tuluá que compara la foto y los datos de un perro perdido con los de perros vistos en la calle, y le muestra al dueño los cinco más parecidos." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#comunidad">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Búsqueda de perros perdidos</h1>
+        <p class="tagline">Prototipo de aplicación Android para Tuluá que compara la foto y los datos de un perro perdido con los de perros vistos en la calle, y le muestra al dueño los cinco más parecidos.</p>
+        <p class="credito">Trabajo de grado de Cruz Dahiana Bermúdez Pineda, Universidad del Valle, sede Tuluá, 2022. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Herramienta prototipo sistema de recomendación móvil como apoyo a la búsqueda de perros perdidos</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Buscar un perro perdido en Tuluá</h2>
+      <p>Quien pierde un perro suele recorrer la zona, pegar carteles y publicar en redes sociales. En Colombia es poco común que los animales lleven chip o placa de identificación. El trabajo reunió en una aplicación a los dueños que buscan y a las personas que encuentran un perro en la calle.</p>
+    </section>
+    <section>
+      <h2>Registro, búsqueda y chat</h2>
+      <p>El usuario crea una cuenta y elige entre perros perdidos, perros encontrados y chats. Para registrar un perro sube una foto, llena los datos de la tabla y marca en un mapa de Google el lugar donde lo vio por última vez. Ese registro se puede modificar o eliminar.</p>
+      <p>Al pulsar Buscar, la aplicación lista los cinco perros más parecidos. Cada resultado tiene un botón para preguntar por el perro y dos para indicar si es o no el suyo.</p>
+      <p>El color se descartó porque cada persona lo nombra distinto y porque la suciedad lo altera. El pelaje y la cola se redujeron a dos opciones para facilitar el registro.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Dato</th><th>Opciones</th></tr></thead>
+        <tbody><tr><td>Tamaño</td><td>Pequeño, mediano, grande o gigante, según el peso</td></tr><tr><td>Sexo</td><td>Macho, hembra o no se conoce</td></tr><tr><td>Raza</td><td>Lista de 9 razas, más la opción no se conoce</td></tr><tr><td>Pelaje</td><td>Corto o largo</td></tr><tr><td>Cola</td><td>Corta o larga</td></tr><tr><td>Lugar</td><td>Punto en el mapa</td></tr><tr><td>Descripción</td><td>Texto libre, por ejemplo un collar azul</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c25-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c25-1.webp" width="591" height="1262" loading="lazy" alt="Menú principal con los botones Perros perdidos, Perros encontrados y Chats"></a><figcaption>Menú principal de la aplicación. <span>Documento, p. 64.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c25-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c25-2.webp" width="592" height="1294" loading="lazy" alt="Formulario con foto, sexo, tamaño, raza, pelaje, cola, ubicación y descripción"></a><figcaption>Formulario para registrar un perro perdido. <span>Documento, p. 65.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c25-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c25-3.webp" width="591" height="1294" loading="lazy" alt="Mapa de Tuluá con un marcador rojo y un mensaje que pide confirmar la ubicación"></a><figcaption>Selección del lugar donde se vio al perro. <span>Documento, p. 66.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c25-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c25-4.webp" width="1300" height="1128" loading="lazy" alt="A la izquierda, la foto de un perro pequeño y el botón Buscar. A la derecha, una lista de fotos de posibles perros con botones para preguntar y calificar"></a><figcaption>Una de las pruebas: perro buscado y primeros resultados. <span>Documento, p. 68.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c25-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c25-5.webp" width="1256" height="608" loading="lazy" alt="Gráfica circular de 15 respuestas: 80 % muy buena y 20 % buena"></a><figcaption>Calificación de la recomendación en la encuesta. <span>Documento, p. 74.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c25-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c25-6.webp" width="1052" height="724" loading="lazy" alt="Dos flujos: la aplicación en Flutter se comunica con Firebase para el registro, y con Heroku para buscar perros"></a><figcaption>Comunicación entre la aplicación, la base de datos y el servidor. <span>Documento, p. 62.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Cómo se calcula el parecido</h2>
+      <p>La recomendación combina la comparación de fotos y la de datos, cada una con un peso del 50 %. También entran en cuenta el lugar y la fecha.</p>
+      <ul>
+        <li>Foto: cada imagen se pasa a escala de grises y se reduce a 70 x 70 píxeles. El programa compara las dos imágenes píxel por píxel, con un margen de tolerancia, y calcula el porcentaje de píxeles parecidos.</li>
+        <li>Datos: cada característica que coincide suma puntos. Un tamaño vecino, como mediano frente a grande, suma menos puntos que uno igual.</li>
+        <li>Lugar: los perros vistos más cerca del punto donde se perdió el animal reciben mejor puntaje.</li>
+        <li>Fecha: si el perro fue encontrado antes de la pérdida, un puntaje negativo lo descarta.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Aplicación, servidor y base de datos</h2>
+      <p>La aplicación se hizo en Flutter. El registro, el inicio de sesión y los datos de los perros van directo a Firebase. Las búsquedas pasan por un servidor en Heroku, donde un programa en Python consulta Firebase, calcula los parecidos y devuelve la lista.</p>
+    </section>
+    <section>
+      <h2>Prueba con 15 respuestas</h2>
+      <p>Personas con mascotas usaron la aplicación y luego llenaron una encuesta. La gráfica sobre la calidad de la recomendación registra 15 respuestas: el 80 % la calificó como muy buena y el 20 % como buena. El 93,3 % dijo que la recomendación le fue de ayuda. Todos consideraron simple el manejo, aunque el 20 % indicó que los colores le dificultaron la visión.</p>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>La recomendación se valoró con la opinión de los usuarios. El documento no reporta una medida de aciertos del algoritmo.</p>
+      <p>La mayoría de los usuarios tuvo dificultades para registrar la ubicación. Con perros mestizos, algunos resultados no fueron buenos, en parte por su parecido con varias razas. Como trabajo futuro se propuso entrenar una red neuronal para comparar las imágenes, usar la ubicación del usuario y permitir varias conversaciones en el chat.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Flutter</li><li>Python</li><li>OpenCV</li><li>NumPy</li><li>Pillow</li><li>Firebase</li><li>Heroku</li><li>Google Maps</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#comunidad">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

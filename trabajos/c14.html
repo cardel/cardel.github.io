@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elección de especialidad técnica | Trabajo de grado</title>
+  <meta name="description" content="Aplicación web con un test que compara el perfil del estudiante con las siete especialidades técnicas del colegio. Se pensó para quienes deben elegir una al llegar a grado octavo." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#recomendacion">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Elección de especialidad técnica</h1>
+        <p class="tagline">Aplicación web con un test que compara el perfil del estudiante con las siete especialidades técnicas del colegio. Se pensó para quienes deben elegir una al llegar a grado octavo.</p>
+        <p class="credito">Trabajo de grado de Andrés Camilo Pulgarín Nopia, Universidad del Valle, sede Tuluá, 2021. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Sistema de recomendación prototipo para elección de especialidad técnica en el Colegio Técnico Industrial Carlos Sarmiento Lora de la ciudad de Tuluá</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Elegir taller en grado octavo</h2>
+      <p>En el Colegio Técnico Industrial Carlos Sarmiento Lora, los estudiantes de sexto y séptimo recorren siete talleres. En octavo escogen uno y siguen con él hasta graduarse en grado 11. La especialidad es requisito para aprobar el año, y quien siente que eligió mal tiende a abandonarla o a retirarse del colegio.</p>
+      <p>La institución tenía 1.511 matriculados cuando se hizo el trabajo. En 2018 registró la deserción de 125 estudiantes y al inicio de 2019 la de otros 80.</p>
+    </section>
+    <section>
+      <h2>Qué dijeron estudiantes y docentes</h2>
+      <p>Antes de diseñar el test se hicieron tres encuestas: a estudiantes de grados 10 y 11 y egresados, a docentes de los talleres y a estudiantes de sexto y séptimo. De las 92 personas del primer grupo, el 62 % habría querido una opinión antes de elegir y el 69,6 % conocía al menos un caso de cambio de taller.</p>
+      <p>En sexto y séptimo, al menos el 70 % consideró que el recorrido por los talleres no bastaba para decidir. El documento no indica cuántos estudiantes respondieron esa encuesta. Con las respuestas de los docentes se definió un perfil básico para cada taller.</p>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c14-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c14-1.webp" width="1124" height="549" loading="lazy" alt="Pantalla oscura con un botón redondo GO! en el centro y el enlace Info arriba a la derecha"></a><figcaption>Pantalla de inicio de la aplicación. <span>Documento, p. 27.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c14-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c14-2.webp" width="1271" height="807" loading="lazy" alt="Pregunta con una secuencia de cubos, cinco opciones de la A a la E y botones Anterior y Siguiente"></a><figcaption>Pregunta de razonamiento en la que hay que completar una secuencia de figuras. <span>Documento, p. 28.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c14-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c14-3.webp" width="1300" height="1085" loading="lazy" alt="Gráfica circular con un color para electricidad, mecánica, fundición, diseño, dibujo, telecomunicaciones y electrónica"></a><figcaption>Pantalla de resultados con la calificación de las siete especialidades. <span>Documento, p. 29.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c14-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c14-4.webp" width="1157" height="607" loading="lazy" alt="Gráfica de torta con 62 % de respuestas Sí y 38 % No"></a><figcaption>Respuestas de 92 estudiantes de grados 10 y 11 y egresados sobre si querían una opinión antes de elegir taller. <span>Documento, p. 20.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c14-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c14-5.webp" width="1001" height="527" loading="lazy" alt="Gráfica de torta con 69,6 % de respuestas Sí y 30,4 % No"></a><figcaption>Respuestas del mismo grupo de 92 personas sobre si conocían algún caso de cambio de taller. <span>Documento, p. 20.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Un test de tres partes</h2>
+      <p>El test reúne tres tipos de prueba, adaptados a los talleres del colegio.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Parte</th><th>Qué evalúa</th><th>De dónde sale</th></tr></thead>
+        <tbody><tr><td>Aptitudes</td><td>Razonamiento mecánico, abstracto y espacial</td><td>Inspirada en el test de aptitudes diferenciales (DAT)</td></tr><tr><td>Intereses</td><td>Afinidad con las actividades de los talleres</td><td>Inspirada en el inventario de intereses IPP, con datos de estudiantes, docentes y egresados</td></tr><tr><td>Conocimientos</td><td>Preguntas propias de cada especialidad</td><td>Planes de aula y documentación de los talleres</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Cómo se calcula la recomendación</h2>
+      <p>El sistema usa recomendación basada en contenido. Con los resultados de las tres partes arma el perfil del estudiante y ordena las siete especialidades según su similitud con él. El documento presenta TF-IDF, una medida que da más peso a los términos que distinguen a un elemento de los demás, pero no detalla cómo se aplicó a las respuestas.</p>
+      <p>Los cálculos se programaron en Python con Pandas y NumPy. Un servicio en Django, alojado en Heroku, los entregaba a la interfaz hecha en Vue.js.</p>
+    </section>
+    <section>
+      <h2>Recorrido por la aplicación</h2>
+      <ul>
+        <li>Inicio: el botón GO! abre el test e Info muestra las instrucciones.</li>
+        <li>Test: cada pregunta trae un enunciado, una imagen con el ejercicio y botones para responder. La etiqueta UR indica que es de única respuesta.</li>
+        <li>Resultados: una gráfica circular muestra la calificación de cada especialidad con un color.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Qué falta por saber</h2>
+      <p>El plan incluía pruebas de usabilidad y una encuesta para medir la precisión de las recomendaciones. En la versión consultada del documento esas secciones y las conclusiones aparecen sin contenido, de modo que no hay datos sobre el acierto del sistema. El autor lo plantea como un apoyo para elegir, no como criterio definitivo.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Python</li><li>Django</li><li>Pandas</li><li>NumPy</li><li>Vue.js</li><li>Heroku</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#recomendacion">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

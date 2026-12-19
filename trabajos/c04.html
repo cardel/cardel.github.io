@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Física para grado 10° | Trabajo de grado</title>
+  <meta name="description" content="Fisimatica es una aplicación web de cinemática para estudiantes de grado décimo de un colegio de Tuluá. Aplica una prueba al registrarse y, según el resultado, ofrece un menú libre o un recorrido guiado." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#educacion">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Física para grado 10°</h1>
+        <p class="tagline">Fisimatica es una aplicación web de cinemática para estudiantes de grado décimo de un colegio de Tuluá. Aplica una prueba al registrarse y, según el resultado, ofrece un menú libre o un recorrido guiado.</p>
+        <p class="credito">Trabajo de grado de Johan Sebastián Cárdenas Sánchez y Natalia Rubiano Silva, Universidad del Valle, sede Tuluá, 2018. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Aplicación prototipo hipermedia con características adaptativas como herramienta de apoyo para la enseñanza de la asignatura de Física para los estudiantes de la Institución Educativa Juan María Céspedes del grado 10°</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Física solo en los dos últimos años</h2>
+      <p>En la Institución Educativa Juan María Céspedes, la Física se dictaba solo en décimo y once, con tres horas semanales. Entre 2011 y 2013, el promedio del colegio en esa área de las pruebas de Estado estuvo por debajo de 45 puntos.</p>
+      <p>Los docentes señalaron la cinemática como el tema más difícil. Los autores encuestaron a 120 de los 157 estudiantes registrados y les hicieron preguntas de conocimientos previos. En la primera, sobre aceleración y lectura de gráficas, acertó el 20 %.</p>
+    </section>
+    <section>
+      <h2>Seis temas de cinemática</h2>
+      <p>Con esos resultados se definieron seis módulos. El diseño de cada unidad incluye objetivos, contenido y un cuestionario. Una barra muestra el avance del estudiante.</p>
+      <ul>
+        <li>Posición, desplazamiento, velocidad y aceleración</li>
+        <li>Movimiento rectilíneo uniforme</li>
+        <li>Movimiento rectilíneo uniformemente acelerado</li>
+        <li>Caída libre</li>
+        <li>Movimiento de proyectiles</li>
+        <li>Movimiento circular uniforme</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c04-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c04-1.webp" width="592" height="278" loading="lazy" alt="Página inicial de Fisimatica con la caricatura de un profesor frente a un tablero y opciones para registrarse e iniciar sesión"></a><figcaption>Página inicial de Fisimatica. <span>Documento, p. 73.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c04-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c04-2.webp" width="469" height="266" loading="lazy" alt="Menú con seis tarjetas, una por cada tema de cinemática"></a><figcaption>Navegación libre: el estudiante escoge entre los seis temas. <span>Documento, p. 73.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c04-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c04-3.webp" width="469" height="266" loading="lazy" alt="Pantalla del tema 1 con el indicador 1/12 y el botón Siguiente"></a><figcaption>Navegación guiada: el tema 1 se recorre página por página. <span>Documento, p. 73.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c04-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c04-4.webp" width="890" height="705" loading="lazy" alt="Dos pantallas del test: una figura compleja con la instrucción de encontrar la figura B, y el catálogo de figuras simples de la A a la H"></a><figcaption>Versión digital del test de figuras enmascaradas, que determina el tipo de navegación. <span>Documento, p. 59.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c04-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c04-5.webp" width="823" height="549" loading="lazy" alt="Diagrama con el cliente, el servidor, los componentes de Laravel y Bootstrap, y la base de datos MySQL"></a><figcaption>Arquitectura de la aplicación. <span>Documento, p. 64.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Una prueba decide cómo se navega</h2>
+      <p>Al registrarse, el estudiante resuelve una versión digital del test de figuras enmascaradas, en el que debe encontrar una figura simple escondida dentro de otra más compleja. Quien encuentra más figuras se clasifica como independiente del campo, y quien encuentra menos, como dependiente. Son los estilos cognitivos descritos por Witkin y Goodenough.</p>
+      <p>La adaptación se hizo sobre la navegación:</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Estilo cognitivo</th><th>Navegación</th><th>Qué ofrece la aplicación</th></tr></thead>
+        <tbody><tr><td>Independiente del campo</td><td>Libre</td><td>Un menú para ver los temas en cualquier orden</td></tr><tr><td>Dependiente del campo</td><td>Guiada</td><td>Botones de anterior y siguiente, sin menú</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Usuarios y arquitectura</h2>
+      <p>El estudiante estudia los temas, responde cuestionarios y consulta su progreso. El docente define preguntas y respuestas, revisa calificaciones y habilita estudiantes. El administrador registra a los usuarios y las preguntas.</p>
+      <p>La aplicación se hizo en Laravel con el patrón modelo, vista y controlador, base de datos MySQL e interfaz en Bootstrap. Para las pruebas se instaló en el servidor del colegio.</p>
+    </section>
+    <section>
+      <h2>Qué respondieron 20 estudiantes</h2>
+      <p>Los autores aplicaron tests de usabilidad, motivación y procesos cognitivos a 20 estudiantes de décimo. El colegio no tenía computadores para una muestra mayor. Estos son algunos resultados de usabilidad:</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Aspecto consultado</th><th>Porcentaje de los 20</th></tr></thead>
+        <tbody><tr><td>El contenido sirve de apoyo para aprender</td><td>85 %</td></tr><tr><td>El contenido sigue una secuencia</td><td>80 %</td></tr><tr><td>La aplicación confirma el envío de información</td><td>75 %</td></tr><tr><td>La navegación fue muy fácil, fácil o normal</td><td>70 %</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>En cuatro de las cinco preguntas finales, el 25 % no marcó respuesta. Los 20 participantes quedaron clasificados como dependientes del campo. Hubo dificultades para recordar información de la aplicación, con los temas de fórmulas complejas y en los cuestionarios cuyas imágenes no se veían bien.</p>
+      <p>Los autores presentan el sistema como un prototipo funcional que adapta la navegación, sin adaptar la presentación de los contenidos. El documento no incluye una medición del aprendizaje antes y después de usarlo.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Bootstrap</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      <p class="enlaces"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C04-SistemaHipermediaAdaptativoFisica" target="_blank" rel="noopener">Código: Proyecto inicial</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#educacion">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

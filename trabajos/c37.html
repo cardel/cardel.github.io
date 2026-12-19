@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análisis de textos en salud mental | Trabajo de grado</title>
+  <meta name="description" content="Prototipo web que clasifica un texto en español según tenga o no señales de riesgo de suicidio. El trabajo comparó seis variantes de tres algoritmos de aprendizaje automático." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#comunidad">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Análisis de textos en salud mental</h1>
+        <p class="tagline">Prototipo web que clasifica un texto en español según tenga o no señales de riesgo de suicidio. El trabajo comparó seis variantes de tres algoritmos de aprendizaje automático.</p>
+        <p class="credito">Trabajo de grado de Edwin Burgos Piraquive y Roberto Carlos Mendoza Giraldo, Universidad del Valle, sede Tuluá, 2023. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Análisis de textos orientados a tendencias suicidas aplicando métodos de procesamiento de lenguaje natural y machine learning</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>El problema</h2>
+      <p>Al revisar las herramientas que buscan señales de riesgo de suicidio en textos, los autores encontraron que la mayoría trabajaba en inglés. Tampoco hallaron un conjunto de datos en español para entrenar una propia. El trabajo se propuso construir una herramienta para textos en español como apoyo a la detección temprana.</p>
+    </section>
+    <section>
+      <h2>Datos traducidos del inglés</h2>
+      <p>Se partió de un conjunto público de Kaggle con publicaciones de Reddit en inglés, recogidas entre 2008 y 2021 y etiquetadas en dos clases. Se usaron cerca de 80.000 textos, con las dos clases balanceadas. La preparación siguió este orden:</p>
+      <ul>
+        <li>Una limpieza superficial y la traducción automática al español con la biblioteca googletrans.</li>
+        <li>Una segunda limpieza, que quitó signos de puntuación, caracteres especiales y palabras vacías.</li>
+        <li>La lematización con spaCy, que reduce cada palabra a su forma base.</li>
+        <li>La conversión a números con TF-IDF, que pesa cada término según su frecuencia en el texto y en el conjunto. Se tomaron palabras sueltas y pares de palabras.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c37-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c37-5.webp" width="1139" height="482" loading="lazy" alt="Gráfica circular con 56 % de acuerdo, 28 % totalmente de acuerdo y 16 % neutral"></a><figcaption>Respuestas de 25 personas a la pregunta sobre si la aplicación cumplía sus expectativas. <span>Documento, p. 75.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c37-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c37-6.webp" width="1078" height="332" loading="lazy" alt="Barras con una calificación de 3, catorce de 4 y diez de 5"></a><figcaption>Satisfacción de 25 personas con las predicciones, en una escala de 1 a 5. <span>Documento, p. 92.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c37-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c37-2.webp" width="1167" height="825" loading="lazy" alt="Diagrama de secuencia entre la aplicación web, la API en Flask y los modelos de predicción"></a><figcaption>Recorrido de un mensaje desde la página web hasta los modelos y de vuelta con el resultado. <span>Documento, p. 56.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c37-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c37-3.webp" width="394" height="1120" loading="lazy" alt="Diagrama de flujo con los pasos de preparación, desde los datos en inglés hasta los datos procesados"></a><figcaption>Pasos de preparación de los datos, de la limpieza inicial a la vectorización. <span>Documento, p. 37.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c37-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c37-4.webp" width="951" height="788" loading="lazy" alt="Lista de capas de la red con el tamaño de salida y los parámetros de cada una"></a><figcaption>Capas de la red convolucional, con 2.206.305 parámetros en total. <span>Documento, p. 62.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Seis modelos que votan</h2>
+      <p>Se entrenaron tres máquinas de soporte vectorial, con kernel sigmoide, RBF y polinomial de grado 3. A ellas se sumaron dos regresiones logísticas, con los métodos de optimización lbfgs y saga, y una red neuronal con dos capas convolucionales.</p>
+      <p>En la página web se escribe un mensaje y se envía a una API hecha en Flask. Cada modelo entrega su predicción. La API calcula la moda, es decir, la respuesta más repetida, y la devuelve en formato JSON. La pantalla muestra ese resultado y el de cada modelo por separado.</p>
+    </section>
+    <section>
+      <h2>Resultados de los modelos</h2>
+      <p>La prueba se hizo con 25.235 textos: 13.016 de la clase con riesgo y 12.219 de la clase sin riesgo. Los cinco modelos de soporte vectorial y regresión logística llegaron a una exactitud de 0,92 y la red convolucional a 0,91. El kernel sigmoide fue el que menos errores tuvo. Aun así, dejó sin detectar 1.127 textos de la clase con riesgo.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Modelo</th><th>Exactitud</th><th>Falsas alarmas</th><th>Casos sin detectar</th></tr></thead>
+        <tbody><tr><td>Soporte vectorial, sigmoide</td><td>0,92</td><td>816</td><td>1.127</td></tr><tr><td>Soporte vectorial, RBF</td><td>0,92</td><td>847</td><td>1.195</td></tr><tr><td>Soporte vectorial, polinomial</td><td>0,92</td><td>906</td><td>1.213</td></tr><tr><td>Regresión logística, lbfgs</td><td>0,92</td><td>865</td><td>1.185</td></tr><tr><td>Regresión logística, saga</td><td>0,92</td><td>864</td><td>1.230</td></tr><tr><td>Red convolucional</td><td>0,91</td><td>1.098</td><td>1.171</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Prueba con 25 personas</h2>
+      <p>Los participantes usaron la página con una guía y respondieron una encuesta. El 84 % estuvo de acuerdo o totalmente de acuerdo en que la aplicación cumplía sus expectativas, y el 16 % se declaró neutral. En una escala de 1 a 5, 24 personas calificaron las predicciones con 4 o 5. En los comentarios también reportaron errores en los dos sentidos: textos sin riesgo marcados con riesgo y casos que la aplicación no detectó.</p>
+    </section>
+    <section>
+      <h2>Límites</h2>
+      <p>El entrenamiento se hizo con textos traducidos, y la guía fijaba restricciones sobre cómo redactar los textos. El conjunto de prueba se usó también como validación al entrenar la red convolucional. La muestra de usuarios fue pequeña y el documento no reporta una evaluación con profesionales de la salud mental. Como trabajo futuro se propuso distinguir niveles de riesgo y agregar información de contexto.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Python</li><li>Flask</li><li>spaCy</li><li>NLTK</li><li>Keras</li><li>googletrans</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#comunidad">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>

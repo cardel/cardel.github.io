@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Código de Vida | Trabajo de grado</title>
+  <meta name="description" content="Aplicación móvil y web para que los organismos de socorro identifiquen, con un código QR, a adultos mayores y personas con discapacidad durante una emergencia. Se desarrolló como pasantía en la Alcaldía de Guadalajara de Buga." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#comunidad">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Código de Vida</h1>
+        <p class="tagline">Aplicación móvil y web para que los organismos de socorro identifiquen, con un código QR, a adultos mayores y personas con discapacidad durante una emergencia. Se desarrolló como pasantía en la Alcaldía de Guadalajara de Buga.</p>
+        <p class="credito">Trabajo de grado de Daniel Steven Álvarez Pescador, Universidad del Valle, sede Tuluá, 2022. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Proyecto: Código de Vida</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Identificar a una persona en una emergencia</h2>
+      <p>Los adultos mayores y las personas con discapacidad pueden extraviarse, sufrir un accidente o tener un problema médico. Quien los atiende necesita saber quiénes son, a quién llamar y qué antecedentes médicos tienen. La pasantía buscó que los organismos de socorro tuvieran acceso a esa información.</p>
+    </section>
+    <section>
+      <h2>Dos aplicaciones y un panel de control</h2>
+      <p>Se desarrollaron una aplicación Android, una versión web y un panel para el administrador. El proyecto partió de los requerimientos que había levantado un pasante anterior, que cambiaron con el tiempo por factores internos de la entidad.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Parte</th><th>Qué permite</th></tr></thead>
+        <tbody><tr><td>Aplicación Android y versión web</td><td>Escanear el código QR, buscar por cédula, ver las consultas recientes y exportar el reporte</td></tr><tr><td>Panel de control</td><td>Agregar, modificar o eliminar personas, administrar las cuentas y generar un PDF con los últimos usos</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c31-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c31-1.webp" width="838" height="917" loading="lazy" alt="Dos pantallas de inicio de sesión: una con los campos vacíos y otra con el aviso Usuario o contraseña incorrectos"></a><figcaption>Inicio de sesión en la aplicación Android y aviso de error. <span>Documento, p. 37.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c31-2.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c31-2.webp" width="422" height="909" loading="lazy" alt="Cámara del teléfono enfocada en una pantalla de computador, con el texto Ir a detalles y el menú inferior en la opción Scanner"></a><figcaption>Lector de códigos QR de la aplicación Android. <span>Documento, p. 39.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c31-3.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c31-3.webp" width="737" height="916" loading="lazy" alt="Plantilla vacía con campos para los datos del paciente, los del acudiente y la historia clínica"></a><figcaption>Plantilla del reporte en PDF, sin datos. <span>Documento, p. 30.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c31-4.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c31-4.webp" width="255" height="989" loading="lazy" alt="Diagrama de cuatro pasos: inicio, escaneo de código, consulta a base de datos e identificación de la persona"></a><figcaption>Recorrido de una consulta. <span>Documento, p. 36.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c31-5.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c31-5.webp" width="1285" height="521" loading="lazy" alt="Barras con 36 respuestas: 3 personas dieron 3, 9 dieron 4 y 24 dieron 5"></a><figcaption>Calificación de la aplicación Android. <span>Documento, p. 54.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c31-6.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c31-6.webp" width="879" height="477" loading="lazy" alt="Gráfica circular de 36 respuestas: 80,6 % no tuvo fallas y 19,4 % sí"></a><figcaption>Personas que encontraron alguna falla durante la prueba. <span>Documento, p. 56.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Del código QR al reporte</h2>
+      <p>El personal de socorro inicia sesión con una cuenta que solo puede crear el administrador. La consulta sigue estos pasos:</p>
+      <ul>
+        <li>La aplicación pide permiso para usar la cámara y lee el código QR.</li>
+        <li>El sistema busca en la base de datos el registro asociado al código.</li>
+        <li>La pantalla muestra los datos de la persona, los de su acudiente y la historia clínica.</li>
+        <li>Si no hay código QR, la búsqueda por número de cédula lleva a la misma información.</li>
+        <li>El reporte se puede exportar en PDF.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Herramientas utilizadas</h2>
+      <p>Las aplicaciones se programaron con React, React Native y TypeScript, y la interfaz usó la biblioteca Mantine. El servidor se hizo con Express y los datos se guardaron en PocketBase.</p>
+    </section>
+    <section>
+      <h2>Encuesta a 36 personas</h2>
+      <p>Respondieron usuarios expertos en atención prioritaria y público general. La calificación iba de 1, muy mala, a 5, muy buena. Nadie dio 1 ni 2.</p>
+      <p>Las 36 personas consideraron las dos versiones fáciles de usar y útiles para facilitar los primeros auxilios. También se hicieron pruebas de software sobre la generación de los PDF, y el documento las reporta como aprobadas.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Versión</th><th>Calificación 3</th><th>Calificación 4</th><th>Calificación 5</th></tr></thead>
+        <tbody><tr><td>Android</td><td>3 personas</td><td>9 personas</td><td>24 personas</td></tr><tr><td>Web</td><td>3 personas</td><td>11 personas</td><td>22 personas</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Fallas y límites</h2>
+      <p>El 19,4 % de los encuestados tuvo alguna falla durante la prueba. El documento menciona problemas de la versión web en algunos teléfonos iPhone y deja esa optimización como mejora pendiente.</p>
+      <p>Los resultados publicados no separan las respuestas de los expertos de las del público general. Para el futuro, la entidad planteó identificar a las personas con reconocimiento facial o huella dactilar.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>React Native</li><li>React</li><li>TypeScript</li><li>Express</li><li>PocketBase</li><li>Mantine</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#comunidad">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>
