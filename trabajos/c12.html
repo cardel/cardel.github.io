@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Producción en PROALBA | Trabajo de grado</title>
+  <meta name="description" content="Sistema web para una empresa de derivados lácteos y repostería. Reúne compras, inventarios, producción, empaque y control de calidad, que antes se llevaban en hojas de cálculo y planillas de papel." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#organizaciones">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Producción en PROALBA</h1>
+        <p class="tagline">Sistema web para una empresa de derivados lácteos y repostería. Reúne compras, inventarios, producción, empaque y control de calidad, que antes se llevaban en hojas de cálculo y planillas de papel.</p>
+        <p class="credito">Trabajo de grado de Johan Alexander Córdoba Rodríguez, Universidad del Valle, sede Tuluá, 2020. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Diseño e implementación de un sistema de información web para la gestión del proceso de producción de la empresa PROALBA LTDA</cite></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Planillas, hojas de cálculo y correo</h2>
+      <p>La empresa planeaba la producción en hojas de cálculo. Cambiar la fórmula de un producto obligaba a tocar las de otros. Los controles de planta se llenaban en papel y después se digitaban, con errores y registros duplicados.</p>
+      <p>En febrero de 2019 se entrevistó a 11 empleados de ocho áreas. Nueve usaban formatos digitales en su trabajo, ocho usaban formatos en papel y tres, el programa interno de la empresa. Varios pidieron registrar la producción en el sistema a medida que ocurre y poder seguir un lote.</p>
+    </section>
+    <section>
+      <h2>De la cotización al producto empacado</h2>
+      <p>Con las entrevistas se dibujó el diagrama del proceso y se escribieron las historias de usuario de siete áreas. De ahí salieron los módulos del sistema.</p>
+      <ul>
+        <li>Gerencia: solicita productos y aprueba las cotizaciones.</li>
+        <li>Compras: maneja proveedores, cotizaciones y órdenes de compra.</li>
+        <li>Inventarios: registra entradas, salidas y traslados de materia prima, tanques y producto terminado.</li>
+        <li>Producción: crea las órdenes, guarda los datos de cada etapa y calcula el rendimiento.</li>
+        <li>Empaque: crea las órdenes y registra lo empacado.</li>
+        <li>Calidad: analiza la materia prima y el producto, y consulta la trazabilidad de un lote.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c12-1.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c12-1.webp" width="1400" height="482" loading="lazy" alt="Diagrama de flujo que va de la solicitud de compra a la recepción de la materia prima, con decisiones sobre el certificado de calidad y la ficha técnica"></a><figcaption>Compra y recepción de materia prima (MP). El lote se devuelve si no llega el certificado de calidad (CC) o si falla una variable crítica. <span>Anexo 2 del trabajo, fragmento.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Requisitos terminados</h2>
+      <p>La lista de requisitos, actualizada en enero de 2020, tiene 101. De ellos, 83 figuran como terminados, 5 sin iniciar y 13 no indican su estado. Entre los que no se iniciaron están los reportes y las gráficas de rendimiento para la gerencia.</p>
+      <div class="desliza"><table>
+        <thead><tr><th>Área</th><th>Terminados</th><th>Total</th></tr></thead>
+        <tbody><tr><td>Producción y empaque</td><td>38</td><td>40</td></tr><tr><td>Compras</td><td>14</td><td>19</td></tr><tr><td>Calidad</td><td>10</td><td>13</td></tr><tr><td>Inventario de materia prima</td><td>9</td><td>11</td></tr><tr><td>Inventario de producto terminado</td><td>8</td><td>10</td></tr><tr><td>Gerencia</td><td>4</td><td>6</td></tr><tr><td>Contabilidad</td><td>0</td><td>2</td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h2>Pruebas del sistema y de uso</h2>
+      <p>El plan de pruebas tiene 219 casos, todos ejecutados por última vez el 13 de enero de 2020. La hoja de resultados no registra fallos.</p>
+      <p>Siete personas respondieron la encuesta de usabilidad. Todas contestaron que sí a las preguntas sobre contenido y navegación. Cinco consideraron útil la información de cada módulo para su trabajo, y las otras dos dijeron que era útil, pero faltaba información. Lo que más les llamó la atención fue tener los datos de inmediato.</p>
+    </section>
+    <section>
+      <h2>De dónde sale esta página</h2>
+      <p>No se cuenta con el documento final. La información viene de la propuesta de 2018 y de los anexos de enero de 2020, así que faltan las conclusiones del autor. El diagrama de compras es una parte del diagrama del proceso.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>PHP</li><li>Laravel</li></ul>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#organizaciones">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>
