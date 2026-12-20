@@ -461,6 +461,7 @@ Fashion-MNIST, conjunto de test
         <h2>Gestión del espectro <span class="lang">Python · Django · MiniZinc · C++</span></h2>
         <a class="repo-link" href="https://github.com/cardel/gestionEspectro" target="_blank" rel="noopener">Ver repo &#8594;</a>
       </div>
+      <p class="desc">Trabajo de grado en Ingeniería de Sistemas (Univalle, 2012). Publicado en: Fabio G. Guerrero, Juan Francisco Díaz y Carlos Andrés Delgado, <a href="https://doi.org/10.4067/S0718-33052015000400005" target="_blank" rel="noopener">Aplicación web basada en programación por restricciones para ingeniería de asignación de espectro</a>, <em>Ingeniare. Revista chilena de ingeniería</em>, vol. 23, núm. 4, p. 526 a 539, 2015.</p>
       <p class="desc">El modelo de asignación de canales de la tesis, ahora en MiniZinc, resuelve la entrada <code>entrada1</code> del repositorio de 2012: diez canales y cuatro operadores, de los cuales dos piden canales.</p>
       <p class="cmd"><span>$</span> minizinc --solver gecode --time-limit 20000 solver/optimizar.mzn solver/data/entrada1.dzn</p>
       <p class="note">Gecode, Chuffed y OR-Tools CP-SAT llegan a la misma asignación y agotan la búsqueda (la línea <code>==========</code>), así que el costo 369 es óptimo. Cada fila marca con 1 los canales del operador. El código de 2012 contaba los bloques de todos los operadores y daba 402 en esta entrada; la tesis cuenta solo los de quienes solicitan. Corrido con MiniZinc 2.11.1 sobre el commit <code>f730099</code>.</p>
