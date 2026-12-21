@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code4All | Trabajo de grado</title>
+  <meta name="description" content="Aplicación web y móvil para aprender los conceptos básicos de Python. Está dirigida a estudiantes universitarios con discapacidad auditiva o visual." />
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body class="trabajo">
+  <div class="topbar">
+    <a class="volver" href="../proyectos.html#educacion">&#8592; Proyectos dirigidos</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Code4All</h1>
+        <p class="tagline">Aplicación web y móvil para aprender los conceptos básicos de Python. Está dirigida a estudiantes universitarios con discapacidad auditiva o visual.</p>
+        <p class="credito">Trabajo de grado de Daniel Meléndez Ramírez y Joan Sebastián Saavedra Perafán, Universidad del Valle, sede Tuluá, 2026. Director: Mateo Echeverry Correa. Codirector: Carlos Andrés Delgado Saavedra.</p>
+        <p class="credito"><cite>Herramienta prototipo para el aprendizaje del lenguaje Python en personas con discapacidad auditiva y visual en instituciones de educación superior del Valle del Cauca</cite></p>
+        <p class="enlaces"><a class="demo-link" href="https://cardel-trabajos-de-grado.github.io/C49-code4all-web/" target="_blank" rel="noopener">&#9654; Abrir la versión web</a></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc wrap">
+    <section>
+      <h2>Aprender a programar con un lector de pantalla</h2>
+      <p>Muchas plataformas educativas no se dejan usar con un lector de pantalla o con el teclado, y no traen contenidos en lengua de señas. Los trabajos previos que revisaron los autores se concentran en alfabetización digital, y muy pocos enseñan a programar.</p>
+      <p>El prototipo cubre sintaxis, variables, estructuras de control y funciones. Se diseñó con las pautas WCAG 2.2, WAI-ARIA 1.2 y ATAG 2.0 y con el Diseño Universal para el Aprendizaje.</p>
+    </section>
+    <section>
+      <h2>Un curso y sus ayudas</h2>
+      <p>El curso tiene seis módulos con lecturas, ejemplos, ejercicios, quices y un laboratorio. Cada persona escoge las ayudas que necesita.</p>
+      <ul>
+        <li>Tema claro, tema oscuro y paletas para distintos tipos de daltonismo.</li>
+        <li>Texto de hasta el 200 % y lectura en voz alta.</li>
+        <li>Teclado Braille, con el texto que se va formando.</li>
+        <li>Práctica del alfabeto manual con la cámara. El programa ubica 21 puntos de la mano y dice qué letra parece.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Imágenes</h2>
+      <div class="galeria">
+        <figure><a href="../img/trabajos/c49-braille.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c49-braille.webp" width="1100" height="688" loading="lazy" alt="Teclado Braille en pantalla, con seis puntos y los botones para borrar, enviar y hablar"></a><figcaption>Teclado Braille. <span>Versión web.</span></figcaption></figure>
+        <figure><a href="../img/trabajos/c49-laboratorio.webp" target="_blank" rel="noopener"><img src="../img/trabajos/c49-laboratorio.webp" width="1100" height="773" loading="lazy" alt="Laboratorio de Python, con la consola, el botón Ejecutar y el resultado"></a><figcaption>Laboratorio de Python. <span>Versión web.</span></figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Pruebas</h2>
+      <p>Los autores probaron el código con pruebas automáticas, revisaron la aplicación publicada con Axe-core e hicieron una inspección heurística de usabilidad.</p>
+      <p>Veinte personas usaron el prototipo y respondieron un cuestionario SUS adaptado. El promedio fue de 77,75 puntos sobre 100. La muestra es pequeña y mide usabilidad, no aprendizaje.</p>
+    </section>
+    <section>
+      <h2>La versión en línea</h2>
+      <p>Abre el curso como invitado o con una cuenta de Google o GitHub. El avance se guarda en el navegador y la foto de la mano no sale del equipo.</p>
+      <p>El reconocimiento del alfabeto manual es una aproximación y no cubre las letras J, Z y Ñ. La lectura de labios, los cursos por docente y las estadísticas están solo en la aplicación de los autores.</p>
+    </section>
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tecs"><li>Flutter</li><li>Dart</li><li>FastAPI</li><li>PostgreSQL</li><li>MediaPipe</li></ul>
+      <p class="enlaces"><a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C49-code4all-frontend" target="_blank" rel="noopener">Código: Aplicación</a> · <a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C49-code4all-gateway" target="_blank" rel="noopener">Código: Servidor</a> · <a class="repo-link" href="https://github.com/cardel-trabajos-de-grado/C49-code4all-web" target="_blank" rel="noopener">Código: Versión web</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><a href="../proyectos.html#educacion">Otros trabajos dirigidos</a> · <a href="../index.html">Inicio</a></p>
+  </footer>
+</body>
+
+</html>
